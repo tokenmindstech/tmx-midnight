@@ -4,7 +4,6 @@ import { getServerSession } from "next-auth";
 import { Toaster } from "@/components/ui/sonner";
 import { authOptions } from "@/lib/authOptions";
 import SessionProvider from "@/providers/session-provider";
-import { redirect } from "next/navigation";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",

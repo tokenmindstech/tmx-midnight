@@ -1,5 +1,4 @@
 import { authOptions } from "@/lib/authOptions";
-import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
