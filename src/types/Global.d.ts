@@ -1,5 +1,7 @@
 // Global.d.ts for global type declaration
 
+import { ReactNode } from "react";
+
 export {};
 
 declare global {
@@ -7,5 +9,6 @@ declare global {
     title: string;
     url?: string;
     items?: NavItem[];
+    icon?: ReactNode;
   };
 }

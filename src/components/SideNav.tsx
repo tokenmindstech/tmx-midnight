@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Gauge, Search } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import navItems from "@/lib/constants";
@@ -22,6 +22,7 @@ export default function SideNav() {
           variant={"ghost"}
           className="justify-start bg-slate-600 text-white"
         >
+          <Gauge />
           Dashboard
         </Button>
 
@@ -38,7 +39,10 @@ export default function SideNav() {
                     asChild
                     className="justify-start hover:bg-slate-500 hover:text-white"
                   >
-                    <Link href={item.url || "#"}>{item.title}</Link>
+                    <Link href={item.url || "#"}>
+                      {item?.icon}
+                      {item.title}
+                    </Link>
                   </Button>
                 ))}
             </div>
