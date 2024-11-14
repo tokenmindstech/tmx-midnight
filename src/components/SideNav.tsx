@@ -1,3 +1,5 @@
+"use client";
+
 import { Gauge, Search } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
@@ -5,8 +7,11 @@ import navItems from "@/lib/constants";
 import { Label } from "./ui/label";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function SideNav() {
+  const path = usePathname();
+  console.log("path", path);
   return (
     <div className="h-screen w-64 fixed flex flex-col py-2 px-1">
       {/* Search Field */}
@@ -20,10 +25,17 @@ export default function SideNav() {
       <div className="flex flex-col mt-5">
         <Button
           variant={"ghost"}
-          className="justify-start bg-slate-600 text-white"
+          className={`justify-start ${
+            path === "/"
+              ? "bg-slate-600 text-white hover:bg-slate-500 hover:text-white"
+              : ""
+          } `}
+          asChild
         >
-          <Gauge />
-          Dashboard
+          <Link href="/">
+            <Gauge />
+            Dashboard
+          </Link>
         </Button>
 
         {navItems &&
@@ -37,7 +49,11 @@ export default function SideNav() {
                     key={`${nav.title}-${index}`}
                     variant={"ghost"}
                     asChild
-                    className="justify-start hover:bg-slate-500 hover:text-white"
+                    className={`justify-start my-[2px] hover:bg-slate-500 hover:text-white ${
+                      path.includes(item.url || "")
+                        ? "bg-slate-600 text-white "
+                        : ""
+                    }`}
                   >
                     <Link href={item.url || "#"}>
                       {item?.icon}

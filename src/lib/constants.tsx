@@ -17,37 +17,37 @@ const navItems: NavItem[] = [
     items: [
       {
         title: "Transactions",
-        url: "/",
+        url: "/transactions",
         icon: <ArrowLeftRight />,
       },
       {
         title: "Orders",
-        url: "/",
+        url: "/orders",
         icon: <Scroll />,
       },
       {
         title: "Accounts",
-        url: "/",
+        url: "/accounts",
         icon: <BookUser />,
       },
       {
         title: "Customers",
-        url: "/",
+        url: "/customers",
         icon: <User />,
       },
       {
         title: "Mails",
-        url: "/",
+        url: "/mails",
         icon: <Mail />,
       },
       {
         title: "Payouts",
-        url: "/",
+        url: "/payouts",
         icon: <Banknote />,
       },
       {
         title: "Reports",
-        url: "/",
+        url: "/reports",
         icon: <Clipboard />,
       },
     ],
@@ -57,22 +57,22 @@ const navItems: NavItem[] = [
     items: [
       {
         title: "Settings",
-        url: "/",
+        url: "/settings",
         icon: <Settings />,
       },
       {
         title: "Users",
-        url: "/",
+        url: "/users",
         icon: <Users />,
       },
       {
         title: "Notifications",
-        url: "/",
+        url: "/notifications",
         icon: <Bell />,
       },
       {
         title: "Blocklists",
-        url: "/",
+        url: "/blocklists",
         icon: <ListX />,
       },
     ],
