@@ -41,7 +41,6 @@ export default function FeePayers() {
     innerRadius,
     outerRadius,
     percent,
-    index,
   }: {
     cx: number;
     cy: number;
