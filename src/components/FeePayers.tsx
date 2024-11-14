@@ -68,7 +68,7 @@ export default function FeePayers() {
     );
   };
   return (
-    <Card className="max-w-xs w-full">
+    <Card className="md:max-w-xs w-full">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>Fee Payers</CardTitle>
         <Select

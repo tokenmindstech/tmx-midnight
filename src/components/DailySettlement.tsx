@@ -3,7 +3,7 @@ import { Separator } from "./ui/separator";
 
 export default function DailySettlement() {
   return (
-    <Card className="max-w-xs w-full">
+    <Card className="md:max-w-xs w-full">
       <CardHeader>
         <CardTitle>Daily Settlement</CardTitle>
       </CardHeader>

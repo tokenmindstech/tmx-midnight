@@ -10,12 +10,16 @@ export default function Home() {
     <div className="flex flex-col">
       <h1 className="font-bold text-3xl">Dashboard</h1>
       <Separator className="my-2" />
-      <div className="w-full h-full flex flex-wrap gap-5">
-        <DailySettlement />
-        <TopDailyVolume />
-        <FeePayers />
-        <TokenBalances />
-        <CustomersForReview />
+      <div className="flex flex-col gap-4">
+        <div className="w-full flex flex-col md:flex-row gap-4">
+          <DailySettlement />
+          <TopDailyVolume />
+          <FeePayers />
+        </div>
+        <div className="w-full flex flex-col md:flex-row gap-4">
+          <TokenBalances />
+          <CustomersForReview />
+        </div>
       </div>
     </div>
   );
