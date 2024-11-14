@@ -10,12 +10,6 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 export default function TokenBalances() {
   const cptData = [
@@ -176,7 +170,7 @@ export default function TokenBalances() {
     },
   ];
   return (
-    <Card className="max-w-4xl w-full">
+    <Card className="max-w-3xl w-full">
       <CardContent className="w-full">
         <Tabs defaultValue="CPT">
           <CardHeader className="w-full flex flex-row items-center justify-between px-0">
