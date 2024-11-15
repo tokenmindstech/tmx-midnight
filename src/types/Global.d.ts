@@ -70,4 +70,17 @@ declare global {
     account: string;
     customerCode: string;
   };
+
+  type Payout = {
+    id: string;
+    date: string;
+    accountCode: string;
+    transactionCode: string;
+    tokenAmount: number;
+    tokenSymbol: string;
+    amount: number;
+    currency: "USD" | "EUR" | "GBP";
+    iban: string;
+    name: string;
+  };
 }
