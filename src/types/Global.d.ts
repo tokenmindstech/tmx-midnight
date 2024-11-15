@@ -11,6 +11,7 @@ declare global {
     items?: NavItem[];
     icon?: ReactNode;
   };
+
   type TransactionItem = {
     id: string;
     date: string;
@@ -23,5 +24,16 @@ declare global {
     fiatAmount: number;
     type: "Funding" | "Payout";
     status: "Success" | "Pending" | "Failed";
+  };
+
+  type OrderItem = {
+    id: string;
+    date: string;
+    orderCode: string;
+    accountCode: string;
+    buying: string;
+    selling: string;
+    action: "Buy" | "Sell";
+    status: "Open" | "Closed" | "Cancelled";
   };
 }
