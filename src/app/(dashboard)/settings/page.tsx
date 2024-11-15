@@ -1,3 +1,11 @@
+import { Separator } from "@/components/ui/separator";
+
 export default function Settings() {
-  return <>Settings</>;
+  return (
+    <div className="flex flex-col">
+      <h1 className="font-bold text-3xl">Settings</h1>
+      <Separator className="my-2" />
+      <div className="flex flex-col gap-4"></div>
+    </div>
+  );
 }
