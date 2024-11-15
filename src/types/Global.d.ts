@@ -36,4 +36,15 @@ declare global {
     action: "Buy" | "Sell";
     status: "Open" | "Closed" | "Cancelled";
   };
+
+  type Account = {
+    id: string;
+    date: string;
+    account: string;
+    blockchain: string;
+    customerCode: string;
+    address: string;
+    status: "NEW" | "ACTIVE" | "INACTIVE";
+    type: "Managed" | "Unmanaged";
+  };
 }
