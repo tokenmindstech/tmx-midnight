@@ -3,7 +3,7 @@
 import { Gauge, Search } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
-import navItems from "@/lib/constants";
+import navItems from "@/lib/constants/navItems";
 import { Label } from "./ui/label";
 import { Separator } from "./ui/separator";
 import Link from "next/link";

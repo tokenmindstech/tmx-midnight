@@ -11,4 +11,17 @@ declare global {
     items?: NavItem[];
     icon?: ReactNode;
   };
+  type TransactionItem = {
+    id: string;
+    date: string;
+    txCode: string;
+    from: string;
+    to: string;
+    tokenAmount: string;
+    tokenName: string;
+    tokenTicker: string;
+    fiatAmount: number;
+    type: "Funding" | "Payout";
+    status: "Success" | "Pending" | "Failed";
+  };
 }

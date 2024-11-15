@@ -11,6 +11,7 @@ import {
   User,
   Users,
 } from "lucide-react";
+
 const navItems: NavItem[] = [
   {
     title: "Operations",
