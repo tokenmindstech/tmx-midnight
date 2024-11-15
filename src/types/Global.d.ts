@@ -44,7 +44,30 @@ declare global {
     blockchain: string;
     customerCode: string;
     address: string;
-    status: "NEW" | "ACTIVE" | "INACTIVE";
+    status: "NEW" | "ACTIVE" | "VALID" | "INVALID" | "DELETED" | "INRECOVERY";
     type: "Managed" | "Unmanaged";
+  };
+
+  type Customer = {
+    id: string;
+    date: string;
+    status: "NEW" | "ACTIVE" | "DELETED" | "UNDERREVIEW" | "BLOCKED";
+    customerCode: string;
+    level: "TRUSTED" | "NEW" | "MERCHANT";
+    email: string;
+    currency: "USD" | "EUR" | "GBP";
+    country: string;
+    name: string;
+  };
+
+  type Mail = {
+    id: string;
+    date: string;
+    email: string;
+    type: string;
+    status: "Draft" | "Ready" | "Sent" | "Failed";
+    count: number;
+    account: string;
+    customerCode: string;
   };
 }

@@ -16,7 +16,7 @@ const data: Account[] = [
     blockchain: "ETH",
     customerCode: "CUST-2418cb3111cded8da4ea289f5d4e8d7f",
     address: "0x95222290DD7278Aa3Ddd389Cc1E1d165CC4BAfe5",
-    status: "INACTIVE",
+    status: "ACTIVE",
     type: "Managed",
   },
 ];
