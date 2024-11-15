@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Button } from "./ui/button";
 
 const NavProfile = () => {
@@ -27,10 +27,6 @@ const NavProfile = () => {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="p-0">
           <Avatar className="h-10 w-10 rounded-full border overflow-hidden">
-            <AvatarImage
-              src="https://client-staging.bichondefender.io/_next/image?url=%2Fassets%2Fbichon.png&w=64&q=75"
-              alt="@shadcn"
-            />
             <AvatarFallback>{user ? user.name?.charAt(0) : "A"}</AvatarFallback>
           </Avatar>
         </Button>

@@ -83,4 +83,13 @@ declare global {
     iban: string;
     name: string;
   };
+
+  type ReportItem = {
+    id: string;
+    from: string;
+    to: string;
+    date: string;
+    option: "Tokens" | "Transactions" | "Compliance Reports";
+    status: "Success" | "Pending" | "Failed";
+  };
 }
