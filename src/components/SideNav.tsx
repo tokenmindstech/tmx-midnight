@@ -11,7 +11,6 @@ import { usePathname } from "next/navigation";
 
 export default function SideNav() {
   const path = usePathname();
-  console.log("path", path);
   return (
     <div className="h-screen w-64 fixed flex flex-col py-2 px-1">
       {/* Search Field */}

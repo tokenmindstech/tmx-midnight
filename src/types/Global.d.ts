@@ -92,4 +92,66 @@ declare global {
     option: "Tokens" | "Transactions" | "Compliance Reports";
     status: "Success" | "Pending" | "Failed";
   };
+
+  type PaymentMethod = {
+    id: string;
+    code: string;
+    name: string;
+    method: string;
+    type: "SELL" | "BUY";
+    currency: "USD" | "EUR" | "GBP";
+    serviceFee: number;
+    bankFixed: number;
+    bankPercentage: number;
+  };
+
+  type TrustLevel = {
+    id: string;
+    name: string;
+    type: "ALL";
+    buyLimitDay: number;
+    buyLimitMonth: number;
+    sellLimitDay: number;
+    sellLimitMonth: number;
+    tokenBalanceLimit: number;
+  };
+
+  type FeePayer = {
+    id: string;
+    publicKey: string;
+    status: "Available" | "Inactive";
+    type: "Fee";
+    statusChange: string;
+    balance: number;
+  };
+
+  type TokenPeggedByCurrency = {
+    id: string;
+    createdAt: string;
+    status: "Disabled" | "Active";
+    name: string;
+    code: string;
+    blockchain: "ETH" | "BSC" | "BASE";
+    peggedBy?: "USD" | "EUR" | "GBP";
+    rate: string;
+  };
+
+  type TokenPeggedByAsset = {
+    id: string;
+    createdAt: string;
+    status: "Disabled" | "Active";
+    name: string;
+    code: string;
+    blockchain: "ETH" | "BSC" | "BASE";
+    ownership: "Internal" | "External";
+  };
+
+  type TaxonomySchema = {
+    id: string;
+    code: string;
+    name: string;
+    description: string;
+    createdAt: string;
+    updatedAt: string;
+  };
 }
