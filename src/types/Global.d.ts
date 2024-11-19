@@ -154,4 +154,16 @@ declare global {
     createdAt: string;
     updatedAt: string;
   };
+
+  type User = {
+    id: string;
+    name: string;
+    email: string;
+    role: "Administrator" | "Auditor" | "Compliance" | "Support" | "Treasuerer";
+    mfa: boolean;
+    status: "Active" | "Inactive";
+    registered: "Yes" | "Pending";
+    createdAt: string;
+    lastLogin: string;
+  };
 }

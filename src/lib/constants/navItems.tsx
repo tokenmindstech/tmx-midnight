@@ -1,7 +1,7 @@
 import {
   ArrowLeftRight,
   Banknote,
-  Bell,
+  // Bell,
   BookUser,
   Clipboard,
   ListX,
@@ -66,11 +66,11 @@ const navItems: NavItem[] = [
         url: "/users",
         icon: <Users />,
       },
-      {
-        title: "Notifications",
-        url: "/notifications",
-        icon: <Bell />,
-      },
+      // {
+      //   title: "Notifications",
+      //   url: "/notifications",
+      //   icon: <Bell />,
+      // },
       {
         title: "Blocklists",
         url: "/blocklists",
