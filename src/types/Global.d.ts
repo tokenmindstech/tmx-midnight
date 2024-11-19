@@ -166,4 +166,15 @@ declare global {
     createdAt: string;
     lastLogin: string;
   };
+
+  type SanctionItem = {
+    id: string;
+    listName: string;
+    code: string;
+    version: number;
+    uploader: string;
+    status: "Live" | "Disabled";
+    nameCount: number;
+    aliasCount: number;
+  };
 }
