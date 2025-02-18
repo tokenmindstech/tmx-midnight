@@ -41,7 +41,7 @@ const AuthPage = () => {
       <Card className="w-full max-w-md py-8 z-40 bg-white">
         <CardHeader>
           <CardTitle className="text-2xl font-bold text-center">
-            Rexus Login
+            TMX Tokenize Login
           </CardTitle>
         </CardHeader>
         <CardContent>
