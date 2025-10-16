@@ -181,8 +181,9 @@ const columns: ColumnDef<Asset>[] = [
     header: "Status",
     cell: ({ row }) => {
       const status = row.getValue("status") as string;
-      let variant: "default" | "secondary" | "destructive" | "outline" = "default";
-      
+      let variant: "default" | "secondary" | "destructive" | "outline" =
+        "default";
+
       if (status === "Available Now") {
         variant = "default";
       } else if (status === "Coming Soon") {

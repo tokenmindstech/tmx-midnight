@@ -23,12 +23,13 @@ const data: Asset[] = [
     yearBuilt: 2020,
     image: "/assets/property-1.jpg",
     status: "Available Now",
-    description: "Contemporary home in West Seattle with stunning views. Premium finishes throughout, spacious layout, and prime location near amenities.",
+    description:
+      "Contemporary home in West Seattle with stunning views. Premium finishes throughout, spacious layout, and prime location near amenities.",
     investmentHighlights: [
       "Strong Rental Market - Located in a high-demand rental area with low vacancy rates",
       "Professional Management - Property managed by experienced local property management company",
-      "Appreciation Potential - Area has shown consistent property value growth over past 5 years"
-    ]
+      "Appreciation Potential - Area has shown consistent property value growth over past 5 years",
+    ],
   },
   {
     id: "2",
@@ -54,12 +55,13 @@ const data: Asset[] = [
     yearBuilt: 2018,
     image: "/assets/property-2.jpg",
     status: "Available Now",
-    description: "Modern craftsman home in desirable Portland neighborhood. Updated kitchen, hardwood floors, and large backyard perfect for families.",
+    description:
+      "Modern craftsman home in desirable Portland neighborhood. Updated kitchen, hardwood floors, and large backyard perfect for families.",
     investmentHighlights: [
       "Prime Location - Walking distance to top-rated schools and local amenities",
       "Recent Renovations - Kitchen and bathrooms updated in 2022",
-      "Growing Market - Portland's tech sector driving strong rental demand"
-    ]
+      "Growing Market - Portland's tech sector driving strong rental demand",
+    ],
   },
   {
     id: "3",
@@ -85,12 +87,13 @@ const data: Asset[] = [
     yearBuilt: 2015,
     image: "/assets/property-3.jpg",
     status: "Coming Soon",
-    description: "Victorian duplex in the heart of San Francisco. Recently renovated with modern amenities while preserving historic charm.",
+    description:
+      "Victorian duplex in the heart of San Francisco. Recently renovated with modern amenities while preserving historic charm.",
     investmentHighlights: [
       "Historic Charm - Beautiful Victorian architecture with modern updates",
       "Dual Income - Two separate units providing diversified rental income",
-      "Central Location - Prime SF location with excellent public transportation"
-    ]
+      "Central Location - Prime SF location with excellent public transportation",
+    ],
   },
   {
     id: "4",
@@ -116,12 +119,13 @@ const data: Asset[] = [
     yearBuilt: 2019,
     image: "/assets/property-4.jpg",
     status: "Available Now",
-    description: "Modern ranch-style home in growing Denver suburb. Open floor plan, energy-efficient features, and close to major employment centers.",
+    description:
+      "Modern ranch-style home in growing Denver suburb. Open floor plan, energy-efficient features, and close to major employment centers.",
     investmentHighlights: [
       "Energy Efficient - Solar panels and smart home features reduce operating costs",
       "Employment Growth - Near major tech companies and business districts",
-      "New Construction - Built in 2019 with modern amenities and warranties"
-    ]
+      "New Construction - Built in 2019 with modern amenities and warranties",
+    ],
   },
   {
     id: "5",
@@ -147,13 +151,14 @@ const data: Asset[] = [
     yearBuilt: 2021,
     image: "/assets/property-detail-hero.jpg",
     status: "Sold Out",
-    description: "Contemporary home in trendy South Austin. Minutes from downtown, featuring modern design and smart home technology throughout.",
+    description:
+      "Contemporary home in trendy South Austin. Minutes from downtown, featuring modern design and smart home technology throughout.",
     investmentHighlights: [
       "Tech Hub Location - Austin's booming tech industry driving rental demand",
       "Modern Amenities - Smart home features and high-end finishes",
-      "Walkable Neighborhood - Close to restaurants, entertainment, and public transit"
-    ]
-  }
+      "Walkable Neighborhood - Close to restaurants, entertainment, and public transit",
+    ],
+  },
 ];
 
 export default data;
