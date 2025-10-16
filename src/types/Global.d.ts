@@ -48,6 +48,34 @@ declare global {
     type: "Managed" | "Unmanaged";
   };
 
+  type Asset = {
+    id: string;
+    address: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    totalValue: number;
+    tokenPrice: number;
+    apy: number;
+    annualReturn: number;
+    rentalYield: number;
+    monthlyRent: number;
+    minimumInvestment: number;
+    distributionFrequency: "Monthly" | "Quarterly" | "Annually";
+    investmentType: "Tokenized Equity" | "REIT" | "Direct Ownership";
+    propertyType: "Single Family" | "Multi Family" | "Commercial" | "Apartment";
+    verified: boolean;
+    rentalGuaranteed: boolean;
+    bedrooms: number;
+    bathrooms: number;
+    squareFeet: number;
+    yearBuilt: number;
+    image: string;
+    status: "Available Now" | "Coming Soon" | "Sold Out";
+    description: string;
+    investmentHighlights: string[];
+  };
+
   type Customer = {
     id: string;
     date: string;

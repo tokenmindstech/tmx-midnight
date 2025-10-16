@@ -3,6 +3,7 @@ import {
   Banknote,
   // Bell,
   BookUser,
+  Building2,
   Clipboard,
   ListX,
   Mail,
@@ -30,6 +31,11 @@ const navItems: NavItem[] = [
         title: "Accounts",
         url: "/accounts",
         icon: <BookUser />,
+      },
+      {
+        title: "Assets",
+        url: "/assets",
+        icon: <Building2 />,
       },
       {
         title: "Customers",
