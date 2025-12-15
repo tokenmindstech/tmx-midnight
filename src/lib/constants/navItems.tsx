@@ -18,6 +18,16 @@ const navItems: NavItem[] = [
     title: "Operations",
     items: [
       {
+        title: "Assets",
+        url: "/assets",
+        icon: <Building2 />,
+      },
+      {
+        title: "Investors",
+        url: "/investors",
+        icon: <User />,
+      },
+      {
         title: "Transactions",
         url: "/transactions",
         icon: <ArrowLeftRight />,
@@ -32,16 +42,7 @@ const navItems: NavItem[] = [
         url: "/institutional-wallets",
         icon: <BookUser />,
       },
-      {
-        title: "Investors",
-        url: "/investors",
-        icon: <User />,
-      },
-      {
-        title: "Assets",
-        url: "/assets",
-        icon: <Building2 />,
-      },
+
       {
         title: "Mails",
         url: "/mails",
