@@ -38,8 +38,8 @@ const navItems: NavItem[] = [
         icon: <Building2 />,
       },
       {
-        title: "Customers",
-        url: "/customers",
+        title: "Investors",
+        url: "/investors",
         icon: <User />,
       },
       {

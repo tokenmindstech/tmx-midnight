@@ -33,10 +33,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useState } from "react";
-import customerItems from "@/lib/constants/customerItems";
+import investorItems from "@/lib/constants/investorItems";
 
 // Table Columns
-const columns: ColumnDef<Customer>[] = [
+const columns: ColumnDef<Investor>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -65,7 +65,7 @@ const columns: ColumnDef<Customer>[] = [
     cell: ({ row }) => <div className="capitalize">{row.getValue("date")}</div>,
   },
   {
-    accessorKey: "customerCode",
+    accessorKey: "investorCode",
     header: ({ column }) => {
       return (
         <Button
@@ -73,13 +73,13 @@ const columns: ColumnDef<Customer>[] = [
           className="text-right px-0"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Customer Code
+          Investor Code
           <ArrowUpDown />
         </Button>
       );
     },
     cell: ({ row }) => (
-      <div className="uppercase">{row.getValue("customerCode")}</div>
+      <div className="uppercase">{row.getValue("investorCode")}</div>
     ),
   },
   {
@@ -196,7 +196,7 @@ const columns: ColumnDef<Customer>[] = [
               Copy transaction ID
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
+            <DropdownMenuItem>View investor</DropdownMenuItem>
             <DropdownMenuItem>View transaction details</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -205,12 +205,12 @@ const columns: ColumnDef<Customer>[] = [
   },
 ];
 
-export default function CustomersTable() {
+export default function InvestorsTable() {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
-  const [data] = useState<Customer[]>(customerItems);
+  const [data] = useState<Investor[]>(investorItems);
 
   const table = useReactTable({
     data,

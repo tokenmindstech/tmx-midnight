@@ -76,11 +76,11 @@ declare global {
     investmentHighlights: string[];
   };
 
-  type Customer = {
+  type Investor = {
     id: string;
     date: string;
     status: "NEW" | "ACTIVE" | "DELETED" | "UNDERREVIEW" | "BLOCKED";
-    customerCode: string;
+    investorCode: string;
     level: "TRUSTED" | "NEW" | "MERCHANT";
     email: string;
     currency: "USD" | "EUR" | "GBP";
