@@ -79,13 +79,15 @@ declare global {
   type Investor = {
     id: string;
     date: string;
-    status: "NEW" | "ACTIVE" | "DELETED" | "UNDERREVIEW" | "BLOCKED";
-    investorCode: string;
-    level: "TRUSTED" | "NEW" | "MERCHANT";
-    email: string;
-    currency: "USD" | "EUR" | "GBP";
-    country: string;
+    investorId: string;
+    entityType: "Individual" | "Institution";
     name: string;
+    email: string;
+    country: string;
+    verificationType: "ZK-Verified" | "KYC Verified";
+    level: "Accredited" | "Institutional" | "Retail (Allowed)" | "Restricted";
+    assetAccess: string;
+    status: "Verified" | "Pending Verification" | "Restricted" | "Revoked";
   };
 
   type Mail = {

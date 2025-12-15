@@ -65,7 +65,7 @@ const columns: ColumnDef<Investor>[] = [
     cell: ({ row }) => <div className="capitalize">{row.getValue("date")}</div>,
   },
   {
-    accessorKey: "investorCode",
+    accessorKey: "investorId",
     header: ({ column }) => {
       return (
         <Button
@@ -73,17 +73,17 @@ const columns: ColumnDef<Investor>[] = [
           className="text-right px-0"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Investor Code
+          Investor ID
           <ArrowUpDown />
         </Button>
       );
     },
     cell: ({ row }) => (
-      <div className="uppercase">{row.getValue("investorCode")}</div>
+      <div className="uppercase">{row.getValue("investorId")}</div>
     ),
   },
   {
-    accessorKey: "level",
+    accessorKey: "entityType",
     header: ({ column }) => {
       return (
         <Button
@@ -91,13 +91,31 @@ const columns: ColumnDef<Investor>[] = [
           className="w-full"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Level
+          Entity Type
           <ArrowUpDown />
         </Button>
       );
     },
     cell: ({ row }) => (
-      <div className="uppercase text-center">{row.getValue("level")}</div>
+      <div className="uppercase text-center">{row.getValue("entityType")}</div>
+    ),
+  },
+  {
+    accessorKey: "name",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          className="w-full"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Name
+          <ArrowUpDown />
+        </Button>
+      );
+    },
+    cell: ({ row }) => (
+      <div className="uppercase text-center">{row.getValue("name")}</div>
     ),
   },
   {
@@ -116,24 +134,6 @@ const columns: ColumnDef<Investor>[] = [
     cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
   },
   {
-    accessorKey: "currency",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          className="w-full"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Currency
-          <ArrowUpDown />
-        </Button>
-      );
-    },
-    cell: ({ row }) => (
-      <div className="uppercase text-center">{row.getValue("currency")}</div>
-    ),
-  },
-  {
     accessorKey: "country",
     header: ({ column }) => {
       return (
@@ -142,7 +142,7 @@ const columns: ColumnDef<Investor>[] = [
           className="w-full"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Country
+          Jurisdiction
           <ArrowUpDown />
         </Button>
       );
@@ -152,19 +152,54 @@ const columns: ColumnDef<Investor>[] = [
     ),
   },
   {
-    accessorKey: "name",
+    accessorKey: "verificationType",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          className="w-full"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Verification Type
+          <ArrowUpDown />
+        </Button>
+      );
+    },
+    cell: ({ row }) => (
+      <div className="uppercase text-center">
+        {row.getValue("verificationType")}
+      </div>
+    ),
+  },
+  {
+    accessorKey: "level",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Name
+          Eligibility Level
           <ArrowUpDown />
         </Button>
       );
     },
-    cell: ({ row }) => <div className="uppercase">{row.getValue("name")}</div>,
+    cell: ({ row }) => <div className="uppercase">{row.getValue("level")}</div>,
+  },
+  {
+    accessorKey: "assetAccess",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Asseet Access
+          <ArrowUpDown />
+        </Button>
+      );
+    },
+    cell: ({ row }) => <div>{row.getValue("assetAccess")}</div>,
   },
   {
     accessorKey: "status",
@@ -177,9 +212,7 @@ const columns: ColumnDef<Investor>[] = [
   {
     id: "actions",
     enableHiding: false,
-    cell: ({ row }) => {
-      const transaction = row.original;
-
+    cell: ({}) => {
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -190,14 +223,11 @@ const columns: ColumnDef<Investor>[] = [
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(transaction.id)}
-            >
-              Copy transaction ID
-            </DropdownMenuItem>
+            <DropdownMenuItem>Approve</DropdownMenuItem>
+            <DropdownMenuItem>Restrict</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View investor</DropdownMenuItem>
-            <DropdownMenuItem>View transaction details</DropdownMenuItem>
+            <DropdownMenuItem>Set Eligibility</DropdownMenuItem>
+            <DropdownMenuItem>Manage Access</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );
