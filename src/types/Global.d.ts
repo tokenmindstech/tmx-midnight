@@ -50,30 +50,71 @@ declare global {
 
   type Asset = {
     id: string;
-    address: string;
-    city: string;
-    state: string;
-    zipCode: string;
-    totalValue: number;
-    tokenPrice: number;
-    apy: number;
-    annualReturn: number;
-    rentalYield: number;
-    monthlyRent: number;
-    minimumInvestment: number;
-    distributionFrequency: "Monthly" | "Quarterly" | "Annually";
-    investmentType: "Tokenized Equity" | "REIT" | "Direct Ownership";
-    propertyType: "Single Family" | "Multi Family" | "Commercial" | "Apartment";
-    verified: boolean;
-    rentalGuaranteed: boolean;
-    bedrooms: number;
-    bathrooms: number;
-    squareFeet: number;
-    yearBuilt: number;
-    image: string;
-    status: "Available Now" | "Coming Soon" | "Sold Out";
-    description: string;
-    investmentHighlights: string[];
+    name: string;
+    symbol: string;
+    type: string;
+    status:
+      | "Live"
+      | "Paused"
+      | "Redeeming"
+      | "Draft"
+      | "Closed"
+      | "Active"
+      | "Inactive"
+      | "Pending"
+      | "Suspended";
+    totalSupply: number;
+    circulating: number;
+    approvedInvestors: number;
+    pendingActions: number;
+    lastActivity: string;
+
+    // Asset Details (optional for backward compatibility)
+    decimals?: string;
+    assetTokenType?: string;
+    underlyingAssetDescription?: string;
+
+    // Compliance Policy - Jurisdiction
+    unitedStates?: boolean;
+
+    // Base Requirements
+    kycAmlCleared?: boolean;
+    sanctionsScreened?: boolean;
+    pepCheck?: boolean;
+
+    // Investor Type
+    retailInvestor?: boolean;
+    institutional?: boolean;
+    accreditedInvestor?: boolean;
+    qualifiedPurchaser?: boolean;
+    specializedInvestor?: boolean;
+
+    // Token Lock-ups
+    initialHoldingPeriod?: boolean;
+    holdingPeriodMonths?: string;
+
+    // Currency-Pegged Token options
+    mintBurnEnabled?: boolean;
+    fixedExchangeRate?: boolean;
+    issuerControlledSupply?: boolean;
+
+    // Asset-Backed Token options
+    redemptionEnabled?: boolean;
+    redemptionWindowEnabled?: boolean;
+    externalCustodianRef?: boolean;
+
+    // Security Token options
+    securityShares?: boolean;
+    securityBonds?: boolean;
+    securityFundUnits?: boolean;
+
+    // Corporate Actions
+    dividends?: boolean;
+    stockPayments?: boolean;
+    capitalCalls?: boolean;
+
+    // Distribution Schedule
+    distributionSchedule?: string;
   };
 
   type Investor = {
@@ -87,7 +128,7 @@ declare global {
     verificationType: "ZK-Verified" | "KYC Verified";
     level: "Accredited" | "Institutional" | "Retail (Allowed)" | "Restricted";
     assetAccess: string;
-    status: "Verified" | "Pending Verification" | "Restricted" | "Revoked";
+    status: "Live" | "Paused" | "Closed" | "Draft";
   };
 
   type Mail = {

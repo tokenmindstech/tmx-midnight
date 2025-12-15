@@ -20,38 +20,67 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plus } from "lucide-react";
 
 export default function AddAssetModal() {
   const [open, setOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("asset-details");
 
-  // Pre-filled dummy data for simulation
+  // Form data for the new asset structure
   const [formData, setFormData] = useState({
-    address: "123 Main Street",
-    city: "San Francisco",
-    state: "CA",
-    zipCode: "94102",
-    totalValue: "750000",
-    tokenPrice: "100",
-    apy: "7.5",
-    annualReturn: "6.2",
-    rentalYield: "5.1",
-    monthlyRent: "3200",
-    minimumInvestment: "100",
-    distributionFrequency: "Monthly",
-    investmentType: "Tokenized Equity",
-    propertyType: "Single Family",
-    verified: true,
-    rentalGuaranteed: false,
-    bedrooms: "3",
-    bathrooms: "2",
-    squareFeet: "1850",
-    yearBuilt: "2020",
-    image: "/assets/property-1.jpg",
-    status: "Available Now",
-    description:
-      "Beautiful modern home with premium finishes and stunning city views. Perfect for both investors and residents looking for quality and location.",
+    // Asset Details
+    assetName: "Demo Real Estate Income Fund",
+    tokenSymbol: "TMX_DEMO",
+    totalSupply: "10000000",
+    decimals: "18",
+    assetTokenType: "Currency-Pegged Token",
+    underlyingAssetDescription:
+      "Portfolio of commercial properties in North America...",
+
+    // Compliance Policy
+    // Jurisdiction
+    unitedStates: true,
+
+    // Base Requirements
+    kycAmlCleared: true,
+    sanctionsScreened: true,
+    pepCheck: false,
+
+    // Investor Type
+    retailInvestor: false,
+    institutional: false,
+    accreditedInvestor: false,
+    qualifiedPurchaser: false,
+    specializedInvestor: false,
+
+    // Token Lock-ups
+    initialHoldingPeriod: true,
+    holdingPeriodMonths: "12",
+
+    // Currency-Pegged Token options
+    mintBurnEnabled: false,
+    fixedExchangeRate: false,
+    issuerControlledSupply: false,
+
+    // Asset-Backed Token options
+    redemptionEnabled: false,
+    redemptionWindowEnabled: false,
+    externalCustodianRef: false,
+
+    // Security Token options
+    securityShares: false,
+    securityBonds: false,
+    securityFundUnits: false,
+
+    // Corporate Actions
+    dividends: false,
+    stockPayments: false,
+    capitalCalls: false,
+
+    // Distribution Schedule
+    distributionSchedule: "Monthly",
   });
 
   const handleInputChange = (field: string, value: string | boolean) => {
@@ -61,6 +90,53 @@ export default function AddAssetModal() {
     }));
   };
 
+  // Validation for Asset Details tab
+  const isAssetDetailsValid = () => {
+    return (
+      formData.assetName.trim() !== "" &&
+      formData.tokenSymbol.trim() !== "" &&
+      formData.totalSupply.trim() !== "" &&
+      formData.decimals.trim() !== "" &&
+      formData.assetTokenType.trim() !== "" &&
+      formData.underlyingAssetDescription.trim() !== ""
+    );
+  };
+
+  // Validation for Compliance Policy tab
+  const isComplianceValid = () => {
+    // Must complete asset details first
+    if (!isAssetDetailsValid()) return false;
+
+    // Must have at least one jurisdiction selected
+    const hasJurisdiction = formData.unitedStates;
+
+    // Must have at least one base requirement checked
+    const hasBaseRequirements =
+      formData.kycAmlCleared || formData.sanctionsScreened || formData.pepCheck;
+
+    // Must have at least one investor type selected
+    const hasInvestorType =
+      formData.retailInvestor ||
+      formData.institutional ||
+      formData.accreditedInvestor ||
+      formData.qualifiedPurchaser ||
+      formData.specializedInvestor;
+
+    return hasJurisdiction && hasBaseRequirements && hasInvestorType;
+  };
+
+  const handleNextToCompliance = () => {
+    if (isAssetDetailsValid()) {
+      setActiveTab("compliance");
+    }
+  };
+
+  const handleNextToIssue = () => {
+    if (isComplianceValid()) {
+      setActiveTab("issue");
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Simulate adding the asset
@@ -68,6 +144,7 @@ export default function AddAssetModal() {
 
     // Close the modal
     setOpen(false);
+    setActiveTab("asset-details");
   };
 
   return (
@@ -78,352 +155,993 @@ export default function AddAssetModal() {
           Add Asset
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[800px] max-h-[90vh] overflow-y-auto">
+      <DialogContent
+        className="sm:max-w-[900px] max-h-[90vh] overflow-y-auto"
+        onInteractOutside={(e) => e.preventDefault()}
+        onEscapeKeyDown={(e) => e.preventDefault()}
+      >
         <DialogHeader>
           <DialogTitle>Add New Asset</DialogTitle>
           <DialogDescription>
-            Add a new real estate asset to the platform. Fill in all the
-            required information below.
+            Configure and issue a new tokenized asset to the platform.
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Property Location */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg">Property Location</h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="address">Address</Label>
-                <Input
-                  id="address"
-                  value={formData.address}
-                  onChange={(e) => handleInputChange("address", e.target.value)}
-                  placeholder="Property address"
-                />
-              </div>
-              <div>
-                <Label htmlFor="city">City</Label>
-                <Input
-                  id="city"
-                  value={formData.city}
-                  onChange={(e) => handleInputChange("city", e.target.value)}
-                  placeholder="City"
-                />
-              </div>
-              <div>
-                <Label htmlFor="state">State</Label>
-                <Input
-                  id="state"
-                  value={formData.state}
-                  onChange={(e) => handleInputChange("state", e.target.value)}
-                  placeholder="State"
-                />
-              </div>
-              <div>
-                <Label htmlFor="zipCode">Zip Code</Label>
-                <Input
-                  id="zipCode"
-                  value={formData.zipCode}
-                  onChange={(e) => handleInputChange("zipCode", e.target.value)}
-                  placeholder="Zip code"
-                />
-              </div>
-            </div>
-          </div>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="asset-details">
+              1. Configure Your Asset
+            </TabsTrigger>
+            <TabsTrigger value="compliance" disabled={!isAssetDetailsValid()}>
+              2. Compliance Policy
+            </TabsTrigger>
+            <TabsTrigger value="issue" disabled={!isComplianceValid()}>
+              3. Review & Issue
+            </TabsTrigger>
+          </TabsList>
 
-          {/* Financial Information */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg">Financial Information</h3>
-            <div className="grid grid-cols-2 gap-4">
+          {/* Asset Details Tab */}
+          <TabsContent value="asset-details" className="space-y-6 mt-6">
+            <div className="space-y-4">
+              {/* Asset Name */}
               <div>
-                <Label htmlFor="totalValue">Total Value ($)</Label>
+                <Label htmlFor="assetName">Asset Name</Label>
                 <Input
-                  id="totalValue"
-                  type="number"
-                  value={formData.totalValue}
+                  id="assetName"
+                  value={formData.assetName}
                   onChange={(e) =>
-                    handleInputChange("totalValue", e.target.value)
+                    handleInputChange("assetName", e.target.value)
                   }
-                  placeholder="750000"
+                  placeholder="Demo Real Estate Income Fund"
+                  className="mt-1"
                 />
               </div>
-              <div>
-                <Label htmlFor="tokenPrice">Token Price ($)</Label>
-                <Input
-                  id="tokenPrice"
-                  type="number"
-                  value={formData.tokenPrice}
-                  onChange={(e) =>
-                    handleInputChange("tokenPrice", e.target.value)
-                  }
-                  placeholder="100"
-                />
-              </div>
-              <div>
-                <Label htmlFor="apy">APY (%)</Label>
-                <Input
-                  id="apy"
-                  type="number"
-                  step="0.1"
-                  value={formData.apy}
-                  onChange={(e) => handleInputChange("apy", e.target.value)}
-                  placeholder="7.5"
-                />
-              </div>
-              <div>
-                <Label htmlFor="annualReturn">Annual Return (%)</Label>
-                <Input
-                  id="annualReturn"
-                  type="number"
-                  step="0.1"
-                  value={formData.annualReturn}
-                  onChange={(e) =>
-                    handleInputChange("annualReturn", e.target.value)
-                  }
-                  placeholder="6.2"
-                />
-              </div>
-              <div>
-                <Label htmlFor="rentalYield">Rental Yield (%)</Label>
-                <Input
-                  id="rentalYield"
-                  type="number"
-                  step="0.1"
-                  value={formData.rentalYield}
-                  onChange={(e) =>
-                    handleInputChange("rentalYield", e.target.value)
-                  }
-                  placeholder="5.1"
-                />
-              </div>
-              <div>
-                <Label htmlFor="monthlyRent">Monthly Rent ($)</Label>
-                <Input
-                  id="monthlyRent"
-                  type="number"
-                  value={formData.monthlyRent}
-                  onChange={(e) =>
-                    handleInputChange("monthlyRent", e.target.value)
-                  }
-                  placeholder="3200"
-                />
-              </div>
-              <div>
-                <Label htmlFor="minimumInvestment">
-                  Minimum Investment ($)
-                </Label>
-                <Input
-                  id="minimumInvestment"
-                  type="number"
-                  value={formData.minimumInvestment}
-                  onChange={(e) =>
-                    handleInputChange("minimumInvestment", e.target.value)
-                  }
-                  placeholder="100"
-                />
-              </div>
-            </div>
-          </div>
 
-          {/* Investment Details */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg">Investment Details</h3>
-            <div className="grid grid-cols-2 gap-4">
+              {/* Token Symbol, Total Supply, Decimals */}
+              <div className="grid grid-cols-3 gap-4">
+                <div>
+                  <Label htmlFor="tokenSymbol">Token Symbol</Label>
+                  <Input
+                    id="tokenSymbol"
+                    value={formData.tokenSymbol}
+                    onChange={(e) =>
+                      handleInputChange("tokenSymbol", e.target.value)
+                    }
+                    placeholder="TMX_DEMO"
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="totalSupply">Total Supply</Label>
+                  <Input
+                    id="totalSupply"
+                    type="number"
+                    value={formData.totalSupply}
+                    onChange={(e) =>
+                      handleInputChange("totalSupply", e.target.value)
+                    }
+                    placeholder="10,000,000"
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="decimals">Decimals</Label>
+                  <Input
+                    id="decimals"
+                    type="number"
+                    value={formData.decimals}
+                    onChange={(e) =>
+                      handleInputChange("decimals", e.target.value)
+                    }
+                    placeholder="18"
+                    className="mt-1"
+                  />
+                </div>
+              </div>
+
+              {/* Asset Token Type */}
               <div>
-                <Label htmlFor="distributionFrequency">
-                  Distribution Frequency
-                </Label>
+                <Label htmlFor="assetTokenType">Asset Token Type</Label>
                 <Select
-                  value={formData.distributionFrequency}
+                  value={formData.assetTokenType}
                   onValueChange={(value) =>
-                    handleInputChange("distributionFrequency", value)
+                    handleInputChange("assetTokenType", value)
                   }
                 >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select frequency" />
+                  <SelectTrigger className="mt-1">
+                    <SelectValue placeholder="Select asset token type" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Monthly">Monthly</SelectItem>
-                    <SelectItem value="Quarterly">Quarterly</SelectItem>
-                    <SelectItem value="Annually">Annually</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Label htmlFor="investmentType">Investment Type</Label>
-                <Select
-                  value={formData.investmentType}
-                  onValueChange={(value) =>
-                    handleInputChange("investmentType", value)
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Tokenized Equity">
-                      Tokenized Equity
+                    <SelectItem value="Currency-Pegged Token">
+                      Currency-Pegged Token
                     </SelectItem>
-                    <SelectItem value="REIT">REIT</SelectItem>
-                    <SelectItem value="Direct Ownership">
-                      Direct Ownership
+                    <SelectItem value="Asset-Backed Token">
+                      Asset-Backed Token
+                    </SelectItem>
+                    <SelectItem value="Securities Token">
+                      Securities Token
                     </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
-              <div>
-                <Label htmlFor="propertyType">Property Type</Label>
-                <Select
-                  value={formData.propertyType}
-                  onValueChange={(value) =>
-                    handleInputChange("propertyType", value)
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select property type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Single Family">Single Family</SelectItem>
-                    <SelectItem value="Multi Family">Multi Family</SelectItem>
-                    <SelectItem value="Commercial">Commercial</SelectItem>
-                    <SelectItem value="Apartment">Apartment</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Label htmlFor="status">Status</Label>
-                <Select
-                  value={formData.status}
-                  onValueChange={(value) => handleInputChange("status", value)}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Available Now">Available Now</SelectItem>
-                    <SelectItem value="Coming Soon">Coming Soon</SelectItem>
-                    <SelectItem value="Sold Out">Sold Out</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </div>
 
-          {/* Property Details */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg">Property Details</h3>
-            <div className="grid grid-cols-2 gap-4">
+              {/* Underlying Asset Description */}
               <div>
-                <Label htmlFor="bedrooms">Bedrooms</Label>
-                <Input
-                  id="bedrooms"
-                  type="number"
-                  value={formData.bedrooms}
+                <Label htmlFor="underlyingAssetDescription">
+                  Underlying Asset Description
+                </Label>
+                <textarea
+                  id="underlyingAssetDescription"
+                  className="flex min-h-[100px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-1"
+                  value={formData.underlyingAssetDescription}
                   onChange={(e) =>
-                    handleInputChange("bedrooms", e.target.value)
+                    handleInputChange(
+                      "underlyingAssetDescription",
+                      e.target.value
+                    )
                   }
-                  placeholder="3"
-                />
-              </div>
-              <div>
-                <Label htmlFor="bathrooms">Bathrooms</Label>
-                <Input
-                  id="bathrooms"
-                  type="number"
-                  step="0.5"
-                  value={formData.bathrooms}
-                  onChange={(e) =>
-                    handleInputChange("bathrooms", e.target.value)
-                  }
-                  placeholder="2"
-                />
-              </div>
-              <div>
-                <Label htmlFor="squareFeet">Square Feet</Label>
-                <Input
-                  id="squareFeet"
-                  type="number"
-                  value={formData.squareFeet}
-                  onChange={(e) =>
-                    handleInputChange("squareFeet", e.target.value)
-                  }
-                  placeholder="1850"
-                />
-              </div>
-              <div>
-                <Label htmlFor="yearBuilt">Year Built</Label>
-                <Input
-                  id="yearBuilt"
-                  type="number"
-                  value={formData.yearBuilt}
-                  onChange={(e) =>
-                    handleInputChange("yearBuilt", e.target.value)
-                  }
-                  placeholder="2020"
-                />
-              </div>
-              <div>
-                <Label htmlFor="image">Property Image URL</Label>
-                <Input
-                  id="image"
-                  value={formData.image}
-                  onChange={(e) => handleInputChange("image", e.target.value)}
-                  placeholder="/assets/property-1.jpg"
+                  placeholder="Portfolio of commercial properties in North America..."
                 />
               </div>
             </div>
-          </div>
 
-          {/* Property Flags */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-lg">Property Features</h3>
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="verified"
-                  checked={formData.verified}
-                  onCheckedChange={(checked) =>
-                    handleInputChange("verified", checked as boolean)
-                  }
-                />
-                <Label htmlFor="verified">Verified Property</Label>
+            <DialogFooter>
+              <Button
+                type="button"
+                onClick={handleNextToCompliance}
+                disabled={!isAssetDetailsValid()}
+              >
+                Next
+              </Button>
+            </DialogFooter>
+          </TabsContent>
+
+          {/* Compliance Policy Tab */}
+          <TabsContent value="compliance" className="space-y-6 mt-6">
+            <div className="space-y-8">
+              {/* Jurisdiction & Geographic Rules */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-sm">
+                  JURISDICTION & GEOGRAPHIC RULES
+                </h3>
+                <div>
+                  <Label className="text-sm text-muted-foreground">
+                    Allowed Investor Jurisdictions:
+                  </Label>
+                  <div className="flex items-center space-x-2 mt-2">
+                    <Checkbox
+                      id="unitedStates"
+                      checked={formData.unitedStates}
+                      onCheckedChange={(checked) =>
+                        handleInputChange("unitedStates", checked as boolean)
+                      }
+                    />
+                    <Label
+                      htmlFor="unitedStates"
+                      className="text-sm font-normal"
+                    >
+                      United States
+                    </Label>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="rentalGuaranteed"
-                  checked={formData.rentalGuaranteed}
-                  onCheckedChange={(checked) =>
-                    handleInputChange("rentalGuaranteed", checked as boolean)
-                  }
-                />
-                <Label htmlFor="rentalGuaranteed">Rental Guaranteed</Label>
+
+              {/* Investor Qualifications & Attributes */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-sm">
+                  INVESTOR QUALIFICATIONS & ATTRIBUTES
+                </h3>
+
+                <div className="space-y-3">
+                  <Label className="text-sm font-medium">
+                    Base Requirements:
+                  </Label>
+                  <div className="space-y-2 mt-2">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="kycAmlCleared"
+                        checked={formData.kycAmlCleared}
+                        onCheckedChange={(checked) =>
+                          handleInputChange("kycAmlCleared", checked as boolean)
+                        }
+                      />
+                      <Label
+                        htmlFor="kycAmlCleared"
+                        className="text-sm font-normal"
+                      >
+                        KYC/AML Cleared (USA Verified)
+                      </Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="sanctionsScreened"
+                        checked={formData.sanctionsScreened}
+                        onCheckedChange={(checked) =>
+                          handleInputChange(
+                            "sanctionsScreened",
+                            checked as boolean
+                          )
+                        }
+                      />
+                      <Label
+                        htmlFor="sanctionsScreened"
+                        className="text-sm font-normal"
+                      >
+                        Sanctions Screened (USA Verified)
+                      </Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="pepCheck"
+                        checked={formData.pepCheck}
+                        onCheckedChange={(checked) =>
+                          handleInputChange("pepCheck", checked as boolean)
+                        }
+                      />
+                      <Label htmlFor="pepCheck" className="text-sm font-normal">
+                        Politically Exposed Person (PEP) Check
+                      </Label>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3 pt-3">
+                  <Label className="text-sm font-medium">
+                    Investor Type & Sophistication (select one or more):
+                  </Label>
+                  <div className="space-y-2 mt-2">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="retailInvestor"
+                        checked={formData.retailInvestor}
+                        onCheckedChange={(checked) =>
+                          handleInputChange(
+                            "retailInvestor",
+                            checked as boolean
+                          )
+                        }
+                      />
+                      <Label
+                        htmlFor="retailInvestor"
+                        className="text-sm font-normal"
+                      >
+                        Retail Investor
+                      </Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="institutional"
+                        checked={formData.institutional}
+                        onCheckedChange={(checked) =>
+                          handleInputChange("institutional", checked as boolean)
+                        }
+                      />
+                      <Label
+                        htmlFor="institutional"
+                        className="text-sm font-normal"
+                      >
+                        Institutional
+                      </Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="accreditedInvestor"
+                        checked={formData.accreditedInvestor}
+                        onCheckedChange={(checked) =>
+                          handleInputChange(
+                            "accreditedInvestor",
+                            checked as boolean
+                          )
+                        }
+                      />
+                      <Label
+                        htmlFor="accreditedInvestor"
+                        className="text-sm font-normal"
+                      >
+                        Accredited Investor
+                      </Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="qualifiedPurchaser"
+                        checked={formData.qualifiedPurchaser}
+                        onCheckedChange={(checked) =>
+                          handleInputChange(
+                            "qualifiedPurchaser",
+                            checked as boolean
+                          )
+                        }
+                      />
+                      <Label
+                        htmlFor="qualifiedPurchaser"
+                        className="text-sm font-normal"
+                      >
+                        Qualified Purchaser
+                      </Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox
+                        id="specializedInvestor"
+                        checked={formData.specializedInvestor}
+                        onCheckedChange={(checked) =>
+                          handleInputChange(
+                            "specializedInvestor",
+                            checked as boolean
+                          )
+                        }
+                      />
+                      <Label
+                        htmlFor="specializedInvestor"
+                        className="text-sm font-normal"
+                      >
+                        Sophisticated Investor (Country-specific definitions
+                        apply)
+                      </Label>
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              {/* Token Lock-ups & Holding Periods */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-sm">
+                  TOKEN LOCK-UPS & HOLDING PERIODS
+                </h3>
+                <div className="flex items-start space-x-2">
+                  <Checkbox
+                    id="initialHoldingPeriod"
+                    checked={formData.initialHoldingPeriod}
+                    onCheckedChange={(checked) =>
+                      handleInputChange(
+                        "initialHoldingPeriod",
+                        checked as boolean
+                      )
+                    }
+                    className="mt-1"
+                  />
+                  <div className="flex-1">
+                    <Label
+                      htmlFor="initialHoldingPeriod"
+                      className="text-sm font-normal"
+                    >
+                      Initial Holding Period (optional)
+                    </Label>
+                    {formData.initialHoldingPeriod && (
+                      <div className="flex items-center space-x-2 mt-2 ml-4">
+                        <span className="text-sm">└</span>
+                        <Input
+                          type="number"
+                          value={formData.holdingPeriodMonths}
+                          onChange={(e) =>
+                            handleInputChange(
+                              "holdingPeriodMonths",
+                              e.target.value
+                            )
+                          }
+                          className="w-20"
+                        />
+                        <span className="text-sm">months</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Dynamic sections based on asset type */}
+              {formData.assetTokenType === "Currency-Pegged Token" && (
+                <div className="space-y-4 border-t pt-6">
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium">
+                      Asset Functions:
+                    </Label>
+                    <div className="space-y-2 mt-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="mintBurnEnabled"
+                          checked={formData.mintBurnEnabled}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "mintBurnEnabled",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="mintBurnEnabled"
+                          className="text-sm font-normal"
+                        >
+                          Mint / Burn enabled
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="fixedExchangeRate"
+                          checked={formData.fixedExchangeRate}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "fixedExchangeRate",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="fixedExchangeRate"
+                          className="text-sm font-normal"
+                        >
+                          Fixed exchange rate peg
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="issuerControlledSupply"
+                          checked={formData.issuerControlledSupply}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "issuerControlledSupply",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="issuerControlledSupply"
+                          className="text-sm font-normal"
+                        >
+                          Issuer-controlled supply
+                        </Label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {formData.assetTokenType === "Asset-Backed Token" && (
+                <div className="space-y-4 border-t pt-6">
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium">
+                      Asset Functions:
+                    </Label>
+                    <div className="space-y-2 mt-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="redemptionEnabled"
+                          checked={formData.redemptionEnabled}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "redemptionEnabled",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="redemptionEnabled"
+                          className="text-sm font-normal"
+                        >
+                          Redemption function enabled
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="redemptionWindowEnabled"
+                          checked={formData.redemptionWindowEnabled}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "redemptionWindowEnabled",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="redemptionWindowEnabled"
+                          className="text-sm font-normal"
+                        >
+                          Redemption window enabled
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="externalCustodianRef"
+                          checked={formData.externalCustodianRef}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "externalCustodianRef",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="externalCustodianRef"
+                          className="text-sm font-normal"
+                        >
+                          External custodian reference
+                        </Label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {formData.assetTokenType === "Securities Token" && (
+                <div className="space-y-4 border-t pt-6">
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium">
+                      Asset Functions:
+                    </Label>
+                    <div className="space-y-2 mt-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="securityShares"
+                          checked={formData.securityShares}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "securityShares",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="securityShares"
+                          className="text-sm font-normal"
+                        >
+                          Shares
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="securityBonds"
+                          checked={formData.securityBonds}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "securityBonds",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="securityBonds"
+                          className="text-sm font-normal"
+                        >
+                          Bonds
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="securityFundUnits"
+                          checked={formData.securityFundUnits}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "securityFundUnits",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="securityFundUnits"
+                          className="text-sm font-normal"
+                        >
+                          Fund Units
+                        </Label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 pt-3">
+                    <Label className="text-sm font-medium">
+                      Corporate Actions:
+                    </Label>
+                    <div className="space-y-2 mt-2">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="dividends"
+                          checked={formData.dividends}
+                          onCheckedChange={(checked) =>
+                            handleInputChange("dividends", checked as boolean)
+                          }
+                        />
+                        <Label
+                          htmlFor="dividends"
+                          className="text-sm font-normal"
+                        >
+                          Dividends
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="stockPayments"
+                          checked={formData.stockPayments}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "stockPayments",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="stockPayments"
+                          className="text-sm font-normal"
+                        >
+                          Stock Payments
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="capitalCalls"
+                          checked={formData.capitalCalls}
+                          onCheckedChange={(checked) =>
+                            handleInputChange(
+                              "capitalCalls",
+                              checked as boolean
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor="capitalCalls"
+                          className="text-sm font-normal"
+                        >
+                          Capital Calls
+                        </Label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 pt-3">
+                    <Label
+                      htmlFor="distributionSchedule"
+                      className="text-sm font-medium"
+                    >
+                      Distribution Schedule
+                    </Label>
+                    <Select
+                      value={formData.distributionSchedule}
+                      onValueChange={(value) =>
+                        handleInputChange("distributionSchedule", value)
+                      }
+                    >
+                      <SelectTrigger className="mt-2">
+                        <SelectValue placeholder="Select schedule" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Monthly">Monthly</SelectItem>
+                        <SelectItem value="Quarterly">Quarterly</SelectItem>
+                        <SelectItem value="Annual">Annual</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
 
-          {/* Description */}
-          <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
-            <textarea
-              id="description"
-              className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              value={formData.description}
-              onChange={(e) => handleInputChange("description", e.target.value)}
-              placeholder="Describe the property..."
-            />
-          </div>
+            <DialogFooter className="flex justify-between">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setActiveTab("asset-details")}
+              >
+                Back
+              </Button>
+              <Button
+                type="button"
+                onClick={handleNextToIssue}
+                disabled={!isComplianceValid()}
+              >
+                Next
+              </Button>
+            </DialogFooter>
+          </TabsContent>
 
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit">Add Asset</Button>
-          </DialogFooter>
-        </form>
+          {/* Review & Issue Tab */}
+          <TabsContent value="issue" className="space-y-6 mt-6">
+            <div className="space-y-6">
+              {/* Asset Configuration Summary */}
+              <div className="space-y-3">
+                <h3 className="font-semibold">Asset Configuration</h3>
+                <div className="border rounded-lg p-4 space-y-3">
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Asset Name
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {formData.assetName}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Token Symbol
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {formData.tokenSymbol}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Asset Type
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {formData.assetTokenType}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Total Supply
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {Number(formData.totalSupply).toLocaleString()}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Decimals
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {formData.decimals}
+                      </p>
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="text-xs text-muted-foreground">
+                      Description
+                    </Label>
+                    <p className="text-sm mt-1 text-muted-foreground">
+                      {formData.underlyingAssetDescription}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Compliance Policy Summary */}
+              <div className="space-y-3">
+                <h3 className="font-semibold">Compliance Policy</h3>
+                <div className="border rounded-lg p-4 space-y-4">
+                  <div>
+                    <Label className="text-xs text-muted-foreground">
+                      Policy ID
+                    </Label>
+                    <p className="text-sm font-medium mt-1">
+                      {formData.tokenSymbol}_v1
+                    </p>
+                  </div>
+
+                  <div>
+                    <Label className="text-xs text-muted-foreground">
+                      Allowed Jurisdictions
+                    </Label>
+                    <div className="flex gap-2 mt-1">
+                      {formData.unitedStates && (
+                        <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded">
+                          United States
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="text-xs text-muted-foreground">
+                      Base Requirements
+                    </Label>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {formData.kycAmlCleared && (
+                        <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                          KYC/AML Cleared
+                        </span>
+                      )}
+                      {formData.sanctionsScreened && (
+                        <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                          Sanctions Screened
+                        </span>
+                      )}
+                      {formData.pepCheck && (
+                        <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                          PEP Check
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {(formData.retailInvestor ||
+                    formData.institutional ||
+                    formData.accreditedInvestor ||
+                    formData.qualifiedPurchaser ||
+                    formData.specializedInvestor) && (
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Investor Types
+                      </Label>
+                      <div className="flex flex-wrap gap-2 mt-1">
+                        {formData.retailInvestor && (
+                          <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                            Retail
+                          </span>
+                        )}
+                        {formData.institutional && (
+                          <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                            Institutional
+                          </span>
+                        )}
+                        {formData.accreditedInvestor && (
+                          <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                            Accredited
+                          </span>
+                        )}
+                        {formData.qualifiedPurchaser && (
+                          <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                            Qualified Purchaser
+                          </span>
+                        )}
+                        {formData.specializedInvestor && (
+                          <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                            Specialized
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {formData.initialHoldingPeriod && (
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Lock-up Period
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {formData.holdingPeriodMonths} months
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Dynamic Asset Functions */}
+              {(formData.mintBurnEnabled ||
+                formData.fixedExchangeRate ||
+                formData.issuerControlledSupply ||
+                formData.redemptionEnabled ||
+                formData.redemptionWindowEnabled ||
+                formData.externalCustodianRef ||
+                formData.securityShares ||
+                formData.securityBonds ||
+                formData.securityFundUnits ||
+                formData.dividends ||
+                formData.stockPayments ||
+                formData.capitalCalls) && (
+                <div className="space-y-3">
+                  <h3 className="font-semibold">Asset Functions</h3>
+                  <div className="border rounded-lg p-4 space-y-4">
+                    {formData.assetTokenType === "Currency-Pegged Token" && (
+                      <div>
+                        <Label className="text-xs text-muted-foreground">
+                          Enabled Functions
+                        </Label>
+                        <div className="flex flex-wrap gap-2 mt-1">
+                          {formData.mintBurnEnabled && (
+                            <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                              Mint/Burn
+                            </span>
+                          )}
+                          {formData.fixedExchangeRate && (
+                            <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                              Fixed Exchange Rate
+                            </span>
+                          )}
+                          {formData.issuerControlledSupply && (
+                            <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                              Issuer-Controlled Supply
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {formData.assetTokenType === "Asset-Backed Token" && (
+                      <div>
+                        <Label className="text-xs text-muted-foreground">
+                          Enabled Functions
+                        </Label>
+                        <div className="flex flex-wrap gap-2 mt-1">
+                          {formData.redemptionEnabled && (
+                            <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                              Redemption
+                            </span>
+                          )}
+                          {formData.redemptionWindowEnabled && (
+                            <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                              Redemption Window
+                            </span>
+                          )}
+                          {formData.externalCustodianRef && (
+                            <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                              External Custodian
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {formData.assetTokenType === "Securities Token" && (
+                      <>
+                        {(formData.securityShares ||
+                          formData.securityBonds ||
+                          formData.securityFundUnits) && (
+                          <div>
+                            <Label className="text-xs text-muted-foreground">
+                              Security Types
+                            </Label>
+                            <div className="flex flex-wrap gap-2 mt-1">
+                              {formData.securityShares && (
+                                <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                                  Shares
+                                </span>
+                              )}
+                              {formData.securityBonds && (
+                                <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                                  Bonds
+                                </span>
+                              )}
+                              {formData.securityFundUnits && (
+                                <span className="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">
+                                  Fund Units
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+
+                        {(formData.dividends ||
+                          formData.stockPayments ||
+                          formData.capitalCalls) && (
+                          <div>
+                            <Label className="text-xs text-muted-foreground">
+                              Corporate Actions
+                            </Label>
+                            <div className="flex flex-wrap gap-2 mt-1">
+                              {formData.dividends && (
+                                <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">
+                                  Dividends
+                                </span>
+                              )}
+                              {formData.stockPayments && (
+                                <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">
+                                  Stock Payments
+                                </span>
+                              )}
+                              {formData.capitalCalls && (
+                                <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">
+                                  Capital Calls
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+
+                        <div>
+                          <Label className="text-xs text-muted-foreground">
+                            Distribution Schedule
+                          </Label>
+                          <p className="text-sm font-medium mt-1">
+                            {formData.distributionSchedule}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <DialogFooter className="flex justify-between">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setActiveTab("compliance")}
+              >
+                Back
+              </Button>
+              <Button type="button" onClick={handleSubmit}>
+                Issue Token
+              </Button>
+            </DialogFooter>
+          </TabsContent>
+        </Tabs>
       </DialogContent>
     </Dialog>
   );

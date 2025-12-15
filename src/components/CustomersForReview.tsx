@@ -47,7 +47,7 @@ export default function CustomersForReview() {
   return (
     <Card className="max-w-3xl w-full">
       <CardContent className="w-full">
-        <Tabs defaultValue="FR">
+        <Tabs defaultValue="pending">
           <CardHeader className="w-full flex flex-row items-center justify-between px-0">
             <CardTitle>Investor Onboarding & Compliance</CardTitle>
             <TabsList>

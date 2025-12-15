@@ -20,12 +20,13 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { useState } from "react";
 import assetItems from "@/lib/constants/assetItems";
 import { Input } from "./ui/input";
+import ViewAssetModal from "./ViewAssetModal";
+import UpdateAssetModal from "./UpdateAssetModal";
 import {
   Table,
   TableBody,
@@ -35,203 +36,222 @@ import {
   TableRow,
 } from "./ui/table";
 import { Badge } from "./ui/badge";
-import Image from "next/image";
-
-const columns: ColumnDef<Asset>[] = [
-  {
-    id: "select",
-    header: ({ table }) => (
-      <Checkbox
-        checked={
-          table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
-        }
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
-      />
-    ),
-    enableSorting: false,
-    enableHiding: false,
-  },
-  {
-    accessorKey: "image",
-    header: "Property",
-    cell: ({ row }) => {
-      const asset = row.original;
-      return (
-        <div className="flex items-center space-x-3">
-          <div className="relative w-16 h-12 rounded-lg overflow-hidden">
-            <Image
-              src={asset.image}
-              alt={asset.address}
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <div className="font-medium">{asset.address}</div>
-            <div className="text-sm text-muted-foreground">
-              {asset.city}, {asset.state} {asset.zipCode}
-            </div>
-          </div>
-        </div>
-      );
-    },
-  },
-  {
-    accessorKey: "totalValue",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Total Value
-          <ArrowUpDown />
-        </Button>
-      );
-    },
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("totalValue"));
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(amount);
-      return <div className="font-medium">{formatted}</div>;
-    },
-  },
-  {
-    accessorKey: "apy",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          APY
-          <ArrowUpDown />
-        </Button>
-      );
-    },
-    cell: ({ row }) => {
-      const apy = parseFloat(row.getValue("apy"));
-      return (
-        <Badge variant="secondary" className="bg-green-100 text-green-800">
-          {apy.toFixed(1)}% APY
-        </Badge>
-      );
-    },
-  },
-  {
-    accessorKey: "rentalYield",
-    header: "Rental Yield",
-    cell: ({ row }) => {
-      const yield_ = parseFloat(row.getValue("rentalYield"));
-      return <div>{yield_.toFixed(1)}%</div>;
-    },
-  },
-  {
-    accessorKey: "monthlyRent",
-    header: "Monthly Rent",
-    cell: ({ row }) => {
-      const rent = parseFloat(row.getValue("monthlyRent"));
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(rent);
-      return <div>{formatted}</div>;
-    },
-  },
-  {
-    accessorKey: "propertyType",
-    header: "Property Type",
-    cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("propertyType")}</div>
-    ),
-  },
-  {
-    accessorKey: "bedrooms",
-    header: "Bed/Bath",
-    cell: ({ row }) => {
-      const asset = row.original;
-      return (
-        <div>
-          {asset.bedrooms} bed, {asset.bathrooms} bath
-        </div>
-      );
-    },
-  },
-  {
-    accessorKey: "squareFeet",
-    header: "Sq Ft",
-    cell: ({ row }) => {
-      const sqft = parseFloat(row.getValue("squareFeet"));
-      return <div>{sqft.toLocaleString()}</div>;
-    },
-  },
-  {
-    accessorKey: "status",
-    header: "Status",
-    cell: ({ row }) => {
-      const status = row.getValue("status") as string;
-      let variant: "default" | "secondary" | "destructive" | "outline" =
-        "default";
-
-      if (status === "Available Now") {
-        variant = "default";
-      } else if (status === "Coming Soon") {
-        variant = "secondary";
-      } else if (status === "Sold Out") {
-        variant = "destructive";
-      }
-
-      return <Badge variant={variant}>{status}</Badge>;
-    },
-  },
-  {
-    id: "actions",
-    enableHiding: false,
-    cell: ({ row }) => {
-      const asset = row.original;
-
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
-              <MoreHorizontal />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(asset.id)}
-            >
-              Copy asset ID
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>View property details</DropdownMenuItem>
-            <DropdownMenuItem>View investment info</DropdownMenuItem>
-            <DropdownMenuItem>Download fact sheet</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      );
-    },
-  },
-];
 
 export default function AssetsTable() {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
+  const [viewModalOpen, setViewModalOpen] = useState(false);
+  const [updateModalOpen, setUpdateModalOpen] = useState(false);
+  const [selectedAsset, setSelectedAsset] = useState<Asset | null>(null);
+
+  const handleViewAsset = (asset: Asset) => {
+    setSelectedAsset(asset);
+    setViewModalOpen(true);
+  };
+
+  const handleUpdateAsset = (asset: Asset) => {
+    setSelectedAsset(asset);
+    setUpdateModalOpen(true);
+  };
+
+  const columns: ColumnDef<Asset>[] = [
+    {
+      id: "select",
+      header: ({ table }) => (
+        <Checkbox
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && "indeterminate")
+          }
+          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+          aria-label="Select all"
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(value) => row.toggleSelected(!!value)}
+          aria-label="Select row"
+        />
+      ),
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      accessorKey: "name",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Asset Name
+            <ArrowUpDown />
+          </Button>
+        );
+      },
+      cell: ({ row }) => {
+        return <div className="font-medium">{row.getValue("name")}</div>;
+      },
+    },
+    {
+      accessorKey: "symbol",
+      header: "Symbol",
+      cell: ({ row }) => {
+        return (
+          <div className="font-mono text-sm">{row.getValue("symbol")}</div>
+        );
+      },
+    },
+    {
+      accessorKey: "type",
+      header: "Type",
+      cell: ({ row }) => {
+        return <div>{row.getValue("type")}</div>;
+      },
+    },
+    {
+      accessorKey: "status",
+      header: "Status",
+      cell: ({ row }) => {
+        const status = row.getValue("status") as string;
+        let variant: "default" | "secondary" | "destructive" | "outline" =
+          "default";
+
+        if (status === "Live" || status === "Active") {
+          variant = "default";
+        } else if (status === "Pending" || status === "Draft") {
+          variant = "secondary";
+        } else if (status === "Paused" || status === "Redeeming") {
+          variant = "outline";
+        } else if (
+          status === "Closed" ||
+          status === "Suspended" ||
+          status === "Inactive"
+        ) {
+          variant = "destructive";
+        }
+
+        return <Badge variant={variant}>{status}</Badge>;
+      },
+    },
+    {
+      accessorKey: "totalSupply",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Total Supply
+            <ArrowUpDown />
+          </Button>
+        );
+      },
+      cell: ({ row }) => {
+        const supply = parseFloat(row.getValue("totalSupply"));
+        return <div>{supply.toLocaleString()}</div>;
+      },
+    },
+    {
+      accessorKey: "circulating",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Circulating
+            <ArrowUpDown />
+          </Button>
+        );
+      },
+      cell: ({ row }) => {
+        const circulating = parseFloat(row.getValue("circulating"));
+        return <div>{circulating.toLocaleString()}</div>;
+      },
+    },
+    {
+      accessorKey: "approvedInvestors",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Approved Investors
+            <ArrowUpDown />
+          </Button>
+        );
+      },
+      cell: ({ row }) => {
+        const investors = parseFloat(row.getValue("approvedInvestors"));
+        return <div>{investors.toLocaleString()}</div>;
+      },
+    },
+    {
+      accessorKey: "pendingActions",
+      header: "Pending Actions",
+      cell: ({ row }) => {
+        const pending = row.getValue("pendingActions") as number;
+        if (pending === 0) {
+          return <div className="text-muted-foreground">No pending</div>;
+        }
+        return (
+          <Badge variant="secondary" className="bg-orange-100 text-orange-800">
+            {pending} require{pending === 1 ? "s" : ""} action
+          </Badge>
+        );
+      },
+    },
+    {
+      accessorKey: "lastActivity",
+      header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Last Activity
+            <ArrowUpDown />
+          </Button>
+        );
+      },
+      cell: ({ row }) => {
+        const date = row.getValue("lastActivity") as string;
+        return <div>{new Date(date).toLocaleDateString()}</div>;
+      },
+    },
+    {
+      id: "actions",
+      enableHiding: false,
+      cell: ({ row }) => {
+        const asset = row.original;
+
+        return (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="h-8 w-8 p-0">
+                <span className="sr-only">Open menu</span>
+                <MoreHorizontal />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuItem onClick={() => handleViewAsset(asset)}>
+                View asset
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleUpdateAsset(asset)}>
+                Update asset
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        );
+      },
+    },
+  ];
 
   const table = useReactTable({
     data: assetItems,
@@ -256,10 +276,10 @@ export default function AssetsTable() {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter properties..."
-          value={(table.getColumn("address")?.getFilterValue() as string) ?? ""}
+          placeholder="Filter assets..."
+          value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("address")?.setFilterValue(event.target.value)
+            table.getColumn("name")?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
         />
@@ -338,6 +358,17 @@ export default function AssetsTable() {
           </Button>
         </div>
       </div>
+
+      <ViewAssetModal
+        asset={selectedAsset}
+        open={viewModalOpen}
+        onOpenChange={setViewModalOpen}
+      />
+      <UpdateAssetModal
+        asset={selectedAsset}
+        open={updateModalOpen}
+        onOpenChange={setUpdateModalOpen}
+      />
     </div>
   );
 }
