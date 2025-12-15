@@ -152,7 +152,7 @@ export default function AssetsTable() {
       },
       cell: ({ row }) => {
         const supply = parseFloat(row.getValue("totalSupply"));
-        return <div>{supply.toLocaleString()}</div>;
+        return <div>{supply.toLocaleString("en-US")}</div>;
       },
     },
     {
@@ -170,7 +170,7 @@ export default function AssetsTable() {
       },
       cell: ({ row }) => {
         const circulating = parseFloat(row.getValue("circulating"));
-        return <div>{circulating.toLocaleString()}</div>;
+        return <div>{circulating.toLocaleString("en-US")}</div>;
       },
     },
     {
@@ -188,7 +188,7 @@ export default function AssetsTable() {
       },
       cell: ({ row }) => {
         const investors = parseFloat(row.getValue("approvedInvestors"));
-        return <div>{investors.toLocaleString()}</div>;
+        return <div>{investors.toLocaleString("en-US")}</div>;
       },
     },
     {
@@ -221,7 +221,7 @@ export default function AssetsTable() {
       },
       cell: ({ row }) => {
         const date = row.getValue("lastActivity") as string;
-        return <div>{new Date(date).toLocaleDateString()}</div>;
+        return <div>{new Date(date).toLocaleDateString("en-US")}</div>;
       },
     },
     {
