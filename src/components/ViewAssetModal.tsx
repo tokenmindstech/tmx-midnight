@@ -104,8 +104,19 @@ export default function ViewAssetModal({
                   <Label className="text-xs text-muted-foreground">
                     Decimals
                   </Label>
-                  <p className="text-sm mt-1">18</p>
+                  <p className="text-sm mt-1">{asset.decimals || "18"}</p>
                 </div>
+              </div>
+
+              {/* Trading Fees */}
+              <div>
+                <Label className="text-xs text-muted-foreground">
+                  Trading Fees
+                </Label>
+                <p className="text-sm mt-1">{asset.fees || 0}%</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Fees charged by issuer when the asset is traded
+                </p>
               </div>
 
               {/* Status and Type */}

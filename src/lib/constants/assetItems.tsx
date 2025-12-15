@@ -28,6 +28,7 @@ const data: Asset[] = [
     redemptionEnabled: true,
     redemptionWindowEnabled: true,
     externalCustodianRef: true,
+    fees: 0.5,
   },
   {
     id: "2",
@@ -57,6 +58,7 @@ const data: Asset[] = [
     redemptionEnabled: true,
     redemptionWindowEnabled: false,
     externalCustodianRef: true,
+    fees: 0.25,
   },
   {
     id: "3",
@@ -86,6 +88,7 @@ const data: Asset[] = [
     mintBurnEnabled: true,
     fixedExchangeRate: true,
     issuerControlledSupply: true,
+    fees: 0.1,
   },
   {
     id: "4",
@@ -116,6 +119,7 @@ const data: Asset[] = [
     securityBonds: true,
     dividends: true,
     distributionSchedule: "Semi-Annual",
+    fees: 0.75,
   },
   {
     id: "5",
@@ -147,6 +151,7 @@ const data: Asset[] = [
     capitalCalls: true,
     dividends: true,
     distributionSchedule: "Annual",
+    fees: 1.0,
   },
   {
     id: "6",
@@ -177,6 +182,7 @@ const data: Asset[] = [
     redemptionEnabled: false,
     redemptionWindowEnabled: false,
     externalCustodianRef: false,
+    fees: 0.35,
   },
   {
     id: "7",
@@ -207,6 +213,7 @@ const data: Asset[] = [
     redemptionEnabled: false,
     redemptionWindowEnabled: false,
     externalCustodianRef: true,
+    fees: 0.5,
   },
 ];
 

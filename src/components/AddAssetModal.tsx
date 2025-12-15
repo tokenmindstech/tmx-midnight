@@ -81,6 +81,9 @@ export default function AddAssetModal() {
 
     // Distribution Schedule
     distributionSchedule: "Monthly",
+
+    // Trading Fees
+    fees: "0.5",
   });
 
   const handleInputChange = (field: string, value: string | boolean) => {
@@ -237,6 +240,23 @@ export default function AddAssetModal() {
                     className="mt-1"
                   />
                 </div>
+              </div>
+
+              {/* Trading Fees */}
+              <div>
+                <Label htmlFor="fees">Trading Fees (%)</Label>
+                <Input
+                  id="fees"
+                  type="number"
+                  step="0.01"
+                  value={formData.fees}
+                  onChange={(e) => handleInputChange("fees", e.target.value)}
+                  placeholder="0.5"
+                  className="mt-1"
+                />
+                <p className="text-xs text-muted-foreground mt-1">
+                  Fees charged by issuer when the asset is traded
+                </p>
               </div>
 
               {/* Asset Token Type */}
@@ -876,6 +896,14 @@ export default function AddAssetModal() {
                       </Label>
                       <p className="text-sm font-medium mt-1">
                         {formData.decimals}
+                      </p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Trading Fees
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {formData.fees}%
                       </p>
                     </div>
                   </div>

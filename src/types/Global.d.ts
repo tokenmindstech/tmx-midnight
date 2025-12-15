@@ -45,7 +45,7 @@ declare global {
     investorCode: string;
     address: string;
     status: "NEW" | "ACTIVE" | "VALID" | "INVALID" | "DELETED" | "INRECOVERY";
-    type: "Managed" | "Unmanaged";
+    type: "Custodial" | "Self-Custodial";
   };
 
   type Asset = {
@@ -115,6 +115,9 @@ declare global {
 
     // Distribution Schedule
     distributionSchedule?: string;
+
+    // Trading Fees
+    fees?: number;
   };
 
   type Investor = {
@@ -128,7 +131,7 @@ declare global {
     verificationType: "ZK-Verified" | "KYC Verified";
     level: "Accredited" | "Institutional" | "Retail (Allowed)" | "Restricted";
     assetAccess: string;
-    status: "Live" | "Paused" | "Closed" | "Draft";
+    status: "Verified" | "Pending Verification" | "Restricted" | "Revoked";
   };
 
   type Mail = {

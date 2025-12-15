@@ -86,6 +86,9 @@ export default function UpdateAssetModal({
 
     // Distribution Schedule
     distributionSchedule: "Monthly",
+
+    // Trading Fees
+    fees: "0.5",
   });
 
   // Load asset data when modal opens
@@ -123,6 +126,7 @@ export default function UpdateAssetModal({
         stockPayments: asset.stockPayments ?? false,
         capitalCalls: asset.capitalCalls ?? false,
         distributionSchedule: asset.distributionSchedule || "Monthly",
+        fees: asset.fees?.toString() || "0.5",
       });
       setActiveTab("asset-details");
     }
@@ -270,6 +274,23 @@ export default function UpdateAssetModal({
                     className="mt-1"
                   />
                 </div>
+              </div>
+
+              {/* Trading Fees */}
+              <div>
+                <Label htmlFor="fees">Trading Fees (%)</Label>
+                <Input
+                  id="fees"
+                  type="number"
+                  step="0.01"
+                  value={formData.fees}
+                  onChange={(e) => handleInputChange("fees", e.target.value)}
+                  placeholder="0.5"
+                  className="mt-1"
+                />
+                <p className="text-xs text-muted-foreground mt-1">
+                  Fees charged by issuer when the asset is traded
+                </p>
               </div>
 
               {/* Asset Token Type */}
@@ -906,6 +927,12 @@ export default function UpdateAssetModal({
                         Decimals
                       </Label>
                       <p className="text-sm mt-1">{formData.decimals}</p>
+                    </div>
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Trading Fees
+                      </Label>
+                      <p className="text-sm mt-1">{formData.fees}%</p>
                     </div>
                   </div>
                   <div>
