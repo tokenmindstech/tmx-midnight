@@ -28,19 +28,19 @@ const navItems: NavItem[] = [
         icon: <Scroll />,
       },
       {
-        title: "Accounts",
-        url: "/accounts",
+        title: "Institutional Wallets",
+        url: "/institutional-wallets",
         icon: <BookUser />,
-      },
-      {
-        title: "Assets",
-        url: "/assets",
-        icon: <Building2 />,
       },
       {
         title: "Investors",
         url: "/investors",
         icon: <User />,
+      },
+      {
+        title: "Assets",
+        url: "/assets",
+        icon: <Building2 />,
       },
       {
         title: "Mails",

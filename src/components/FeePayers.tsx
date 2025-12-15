@@ -70,7 +70,7 @@ export default function FeePayers() {
   return (
     <Card className="md:max-w-xs w-full">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Fee Payers</CardTitle>
+        <CardTitle>Network Fee Accounts</CardTitle>
         <Select
           defaultValue="ETH"
           onValueChange={(value) =>

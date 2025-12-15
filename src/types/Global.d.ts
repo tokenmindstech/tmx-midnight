@@ -37,12 +37,12 @@ declare global {
     status: "Open" | "Closed" | "Cancelled";
   };
 
-  type Account = {
+  type InstitutionalWallet = {
     id: string;
     date: string;
-    account: string;
+    wallet: string;
     blockchain: string;
-    customerCode: string;
+    investorCode: string;
     address: string;
     status: "NEW" | "ACTIVE" | "VALID" | "INVALID" | "DELETED" | "INRECOVERY";
     type: "Managed" | "Unmanaged";

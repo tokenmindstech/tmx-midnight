@@ -24,7 +24,6 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { useState } from "react";
-import accountItems from "@/lib/constants/accountItems";
 import { Input } from "./ui/input";
 import {
   Table,
@@ -34,8 +33,9 @@ import {
   TableHeader,
   TableRow,
 } from "./ui/table";
+import walletItems from "@/lib/constants/walletItems";
 
-const columns: ColumnDef<Account>[] = [
+const columns: ColumnDef<InstitutionalWallet>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -64,35 +64,35 @@ const columns: ColumnDef<Account>[] = [
     cell: ({ row }) => <div className="capitalize">{row.getValue("date")}</div>,
   },
   {
-    accessorKey: "account",
+    accessorKey: "wallet",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Account Code
+          Wallet Code
           <ArrowUpDown />
         </Button>
       );
     },
-    cell: ({ row }) => <div className="">{row.getValue("account")}</div>,
+    cell: ({ row }) => <div className="">{row.getValue("wallet")}</div>,
   },
   {
-    accessorKey: "customerCode",
+    accessorKey: "investorCode",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Customer Code
+          Investor Code
           <ArrowUpDown />
         </Button>
       );
     },
     cell: ({ row }) => (
-      <div className="uppercase">{row.getValue("customerCode")}</div>
+      <div className="uppercase">{row.getValue("investorCode")}</div>
     ),
   },
   {
@@ -159,7 +159,7 @@ const columns: ColumnDef<Account>[] = [
               Copy transaction ID
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
+            <DropdownMenuItem>View investor</DropdownMenuItem>
             <DropdownMenuItem>View transaction details</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -168,12 +168,12 @@ const columns: ColumnDef<Account>[] = [
   },
 ];
 
-export default function AccountsTable() {
+export default function WalletsTable() {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
-  const [data] = useState<Account[]>(accountItems);
+  const [data] = useState<InstitutionalWallet[]>(walletItems);
 
   const table = useReactTable({
     data,

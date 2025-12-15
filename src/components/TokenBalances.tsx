@@ -9,9 +9,20 @@ import {
   TableBody,
   TableCell,
 } from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { useState } from "react";
 
 export default function TokenBalances() {
+  const [selected, setSelected] = useState<
+    "currency" | "asset" | "securities" | "funds"
+  >("currency");
+
   const cptData = [
     {
       token: {
@@ -169,33 +180,49 @@ export default function TokenBalances() {
       total: { title: "0.00", subtitle: "N/A" },
     },
   ];
+
   return (
     <Card className="max-w-3xl w-full">
       <CardContent className="w-full">
-        <Tabs defaultValue="CPT">
-          <CardHeader className="w-full flex flex-row items-center justify-between px-0">
-            <CardTitle>Token Balances</CardTitle>
-            <TabsList>
-              <TabsTrigger value="CPT" title="Currency Pegged Tokens">
-                CPT
-              </TabsTrigger>
-              <TabsTrigger value="APT" title="Asset Pegged Tokens">
-                APT
-              </TabsTrigger>
-            </TabsList>
-          </CardHeader>
-          <TabsContent value="CPT">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-1/4">Token</TableHead>
-                  <TableHead className="w-1/4 text-right">Available</TableHead>
-                  <TableHead className="w-1/4 text-center">Pegged</TableHead>
-                  <TableHead className="w-1/4 text-right">Total</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {cptData.map((data, index) => (
+        <CardHeader className="w-full flex flex-row items-center justify-between px-0">
+          <CardTitle>Issued Assets Overview</CardTitle>
+
+          <Select
+            defaultValue="currency"
+            onValueChange={(value) =>
+              setSelected(
+                value as "currency" | "asset" | "securities" | "funds"
+              )
+            }
+          >
+            <SelectTrigger className="w-[180px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="currency">Currency Pegged</SelectItem>
+              <SelectItem value="asset">
+                Asset-Backed (Commodities, Real Estate, etc.)
+              </SelectItem>
+              <SelectItem value="securities">
+                Securities (Shares / Bonds)
+              </SelectItem>
+              <SelectItem value="funds">Fund Units</SelectItem>
+            </SelectContent>
+          </Select>
+        </CardHeader>
+
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-1/4">Token</TableHead>
+              <TableHead className="w-1/4 text-right">Available</TableHead>
+              <TableHead className="w-1/4 text-center">Pegged</TableHead>
+              <TableHead className="w-1/4 text-right">Total</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {selected == "currency" || selected == "securities"
+              ? cptData.map((data, index) => (
                   <TableRow key={`CPT-${index}`}>
                     <TableCell className="font-medium">
                       <p className="font-semibold">{data.token.title}</p>
@@ -222,22 +249,8 @@ export default function TokenBalances() {
                       </p>
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TabsContent>
-          <TabsContent value="APT">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-1/4">Token</TableHead>
-                  <TableHead className="w-1/4 text-right">Available</TableHead>
-                  <TableHead className="w-1/4 text-center">Pegged</TableHead>
-                  <TableHead className="w-1/4 text-right">Total</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {aptData.map((data, index) => (
+                ))
+              : aptData.map((data, index) => (
                   <TableRow key={`APT-${index}`}>
                     <TableCell className="font-medium">
                       <p className="font-semibold">{data.token.title}</p>
@@ -265,10 +278,8 @@ export default function TokenBalances() {
                     </TableCell>
                   </TableRow>
                 ))}
-              </TableBody>
-            </Table>
-          </TabsContent>
-        </Tabs>
+          </TableBody>
+        </Table>
       </CardContent>
     </Card>
   );

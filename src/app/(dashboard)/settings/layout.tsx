@@ -81,7 +81,7 @@ export default function SettingsLayout({
                 variant={"ghost"}
                 asChild
               >
-                <Link href="/settings/fee-payers">Fee Payers</Link>
+                <Link href="/settings/fee-payers">Network Fee Accounts</Link>
               </Button>
             </li>
             <li className="w-full">

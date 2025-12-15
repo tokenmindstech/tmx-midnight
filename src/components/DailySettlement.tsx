@@ -5,7 +5,7 @@ export default function DailySettlement() {
   return (
     <Card className="md:max-w-xs w-full">
       <CardHeader>
-        <CardTitle>Daily Settlement</CardTitle>
+        <CardTitle>Issuer Settlements (Daily)</CardTitle>
       </CardHeader>
       <CardContent className="relative">
         <div className="flex flex-col items-center h-full justify-between">

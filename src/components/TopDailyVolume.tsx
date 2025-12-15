@@ -20,91 +20,123 @@ import {
 import { useState } from "react";
 
 export default function TopDailyVolume() {
-  const [selected, setSelected] = useState<"currency" | "asset">("currency");
+  const [selected, setSelected] = useState<
+    "currency" | "asset" | "securities" | "funds"
+  >("currency");
+
   const currencyValues = [
     {
       name: "Token A",
-      fv: 1,
-      fc: 2,
-      pv: 4,
-      pc: 4,
+      transferVolume: 1,
+      liquidityActivity: 2,
+      redemptionActivity: 4,
     },
     {
       name: "Token B",
-      fv: 4,
-      fc: 2,
-      pv: 5,
-      pc: 3,
+      transferVolume: 3,
+      liquidityActivity: 5,
+      redemptionActivity: 2,
     },
     {
       name: "Token C",
-      fv: 2,
-      fc: 2,
-      pv: 5,
-      pc: 4,
+      transferVolume: 2,
+      liquidityActivity: 3,
+      redemptionActivity: 1,
     },
     {
       name: "Token D",
-      fv: 2,
-      fc: 3,
-      pv: 1,
-      pc: 5,
-    },
-    {
-      name: "Token E",
-      fv: 3,
-      fc: 5,
-      pv: 4,
-      pc: 1,
+      transferVolume: 4,
+      liquidityActivity: 1,
+      redemptionActivity: 5,
     },
   ];
   const assetValues = [
     {
-      name: "Token X",
-      fv: 4,
-      fc: 2,
-      pv: 3,
-      pc: 1,
+      name: "Token E",
+      transferVolume: 1,
+      liquidityActivity: 2,
+      redemptionActivity: 4,
     },
     {
-      name: "Token Y",
-      fv: 5,
-      fc: 1,
-      pv: 5,
-      pc: 4,
+      name: "Token F",
+      transferVolume: 3,
+      liquidityActivity: 4,
+      redemptionActivity: 1,
     },
     {
-      name: "Token Z",
-      fv: 5,
-      fc: 2,
-      pv: 4,
-      pc: 1,
+      name: "Token G",
+      transferVolume: 2,
+      liquidityActivity: 3,
+      redemptionActivity: 4,
     },
     {
-      name: "Token XA",
-      fv: 3,
-      fc: 5,
-      pv: 1,
-      pc: 3,
-    },
-    {
-      name: "Token YB",
-      fv: 2,
-      fc: 2,
-      pv: 1,
-      pc: 5,
+      name: "Token H",
+      transferVolume: 1,
+      liquidityActivity: 6,
+      redemptionActivity: 3,
     },
   ];
+  const securitiesValue = [
+    {
+      name: "Token I",
+      transferVolume: 6,
+      liquidityActivity: 2,
+      redemptionActivity: 10,
+    },
+    {
+      name: "Token J",
+      transferVolume: 10,
+      liquidityActivity: 15,
+      redemptionActivity: 24,
+    },
+    {
+      name: "Token K",
+      transferVolume: 8,
+      liquidityActivity: 12,
+      redemptionActivity: 15,
+    },
+    {
+      name: "Token L",
+      transferVolume: 10,
+      liquidityActivity: 4,
+      redemptionActivity: 15,
+    },
+  ];
+  const fundsValues = [
+    {
+      name: "Token M",
+      transferVolume: 7,
+      liquidityActivity: 14,
+      redemptionActivity: 21,
+    },
+    {
+      name: "Token N",
+      transferVolume: 3,
+      liquidityActivity: 4,
+      redemptionActivity: 12,
+    },
+    {
+      name: "Token O",
+      transferVolume: 5,
+      liquidityActivity: 15,
+      redemptionActivity: 30,
+    },
+    {
+      name: "Token P",
+      transferVolume: 4,
+      liquidityActivity: 12,
+      redemptionActivity: 20,
+    },
+  ];
+
   return (
     <Card className="w-full max-w-4xl">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Top 5 Daily Volume (USD)</CardTitle>
+        <CardTitle>DeFi Trading Volume</CardTitle>
         <Select
           defaultValue="currency"
           onValueChange={(value) =>
-            value === "currency"
-              ? setSelected("currency")
-              : setSelected("asset")
+            setSelected(value as "currency" | "asset" | "securities" | "funds")
           }
         >
           <SelectTrigger className="w-[180px]">
@@ -112,14 +144,28 @@ export default function TopDailyVolume() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="currency">Currency Pegged</SelectItem>
-            <SelectItem value="asset">Asset Pegged</SelectItem>
+            <SelectItem value="asset">
+              Asset-Backed (Commodities, Real Estate, etc.)
+            </SelectItem>
+            <SelectItem value="securities">
+              Securities (Shares / Bonds)
+            </SelectItem>
+            <SelectItem value="funds">Fund Units</SelectItem>
           </SelectContent>
         </Select>
       </CardHeader>
       <CardContent className="w-full h-[200px]">
         <ResponsiveContainer>
           <BarChart
-            data={selected === "currency" ? currencyValues : assetValues}
+            data={
+              selected === "currency"
+                ? currencyValues
+                : selected === "asset"
+                ? assetValues
+                : selected === "securities"
+                ? securitiesValue
+                : fundsValues
+            }
           >
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="name" />
@@ -131,10 +177,9 @@ export default function TopDailyVolume() {
             />
             <Legend verticalAlign="top" />
             <Tooltip formatter={(value) => `${value}`} />
-            <Bar dataKey="fv" fill="#6AAF84" />
-            <Bar dataKey="fc" fill="#88D8A6" />
-            <Bar dataKey="pv" fill="#D77B7B" />
-            <Bar dataKey="pc" fill="#DEC0C0" />
+            <Bar dataKey="transferVolume" fill="#6AAF84" />
+            <Bar dataKey="liquidityActivity" fill="#88D8A6" />
+            <Bar dataKey="redemptionActivity" fill="#D77B7B" />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>

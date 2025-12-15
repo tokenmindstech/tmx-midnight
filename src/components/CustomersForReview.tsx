@@ -8,7 +8,7 @@ import { Badge } from "./ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 
 export default function CustomersForReview() {
-  const data = [
+  const approved = [
     {
       email: "josh@gmail.com",
       date: "01/23/2024",
@@ -30,37 +30,56 @@ export default function CustomersForReview() {
       date: "08/21/2022",
     },
   ];
+  const pending = [
+    {
+      email: "marie@gmail.com",
+      date: "03/15/2024",
+    },
+    {
+      email: "aldo@example.com",
+      date: "05/10/2024",
+    },
+    {
+      email: "bruno@gmail.com",
+      date: "12/01/2023",
+    },
+  ];
   return (
     <Card className="max-w-3xl w-full">
       <CardContent className="w-full">
         <Tabs defaultValue="FR">
           <CardHeader className="w-full flex flex-row items-center justify-between px-0">
-            <CardTitle>Customers For Review</CardTitle>
+            <CardTitle>Investor Onboarding & Compliance</CardTitle>
             <TabsList>
-              <TabsTrigger value="FR" title="Users for review">
-                For Review
+              <TabsTrigger value="pending" title="Users for review">
+                Pending Review
               </TabsTrigger>
-              <TabsTrigger value="OR" title="Users review in progress">
-                On Review
+              <TabsTrigger value="approved" title="Users for review">
+                Approved
+              </TabsTrigger>
+              <TabsTrigger value="restricted" title="Users review in progress">
+                Restricted
               </TabsTrigger>
             </TabsList>
           </CardHeader>
-          <TabsContent value="FR">
+
+          <TabsContent value="pending">
             <Table>
               <TableBody>
-                {data.map((item, index) => (
-                  <TableRow key={`FR-${index}`}>
+                {pending.map((item, index) => (
+                  <TableRow key={`restricted-${index}`}>
                     <TableCell className="font-medium">
                       <p className="font-semibold">{item.email}</p>
                       <p className="text-xs text-gray-700">{item.date}</p>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Badge variant="default">For Review</Badge>
+                      <Badge variant="secondary">Pending</Badge>
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
+
             <div className="w-full">
               <Button
                 className="float-right"
@@ -72,7 +91,37 @@ export default function CustomersForReview() {
               </Button>
             </div>
           </TabsContent>
-          <TabsContent value="OR">
+
+          <TabsContent value="approved">
+            <Table>
+              <TableBody>
+                {approved.map((item, index) => (
+                  <TableRow key={`approved-${index}`}>
+                    <TableCell className="font-medium">
+                      <p className="font-semibold">{item.email}</p>
+                      <p className="text-xs text-gray-700">{item.date}</p>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Badge variant="default">Approved</Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+
+            <div className="w-full">
+              <Button
+                className="float-right"
+                asChild
+                variant={"outline"}
+                size={"sm"}
+              >
+                <Link href="/">See All</Link>
+              </Button>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="restricted">
             <Table>
               <TableBody>
                 <TableRow>
