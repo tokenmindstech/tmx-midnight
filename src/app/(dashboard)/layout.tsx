@@ -16,9 +16,9 @@ export default async function RootLayout({
   return (
     <div>
       <Navbar />
-      <div className="flex flex-row mt-20">
+      <div className="flex flex-row mt-20 overflow-hidden">
         <SideNav />
-        <div className="bg-white w-full ml-[260px] rounded-3xl border-red-500 m-2 h-full p-4">
+        <div className="bg-white w-full rounded-3xl border-red-500 m-2 h-full p-4 overflow-auto">
           {children}
         </div>
       </div>

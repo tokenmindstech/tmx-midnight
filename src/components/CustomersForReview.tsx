@@ -48,9 +48,11 @@ export default function CustomersForReview() {
     <Card className="max-w-3xl w-full">
       <CardContent className="w-full">
         <Tabs defaultValue="pending">
-          <CardHeader className="w-full flex flex-row items-center justify-between px-0">
-            <CardTitle>Investor Onboarding & Compliance</CardTitle>
-            <TabsList>
+          <CardHeader className="w-full flex flex-col md:flex-row items-center justify-between px-0">
+            <CardTitle className="mb-5 sm:mb-3">
+              Investor Onboarding & Compliance
+            </CardTitle>
+            <TabsList className="flex-col py-10 sm:flex-row sm:py-0">
               <TabsTrigger value="pending" title="Users for review">
                 Pending Review
               </TabsTrigger>
