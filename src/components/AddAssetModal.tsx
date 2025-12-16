@@ -33,6 +33,7 @@ export default function AddAssetModal() {
     // Asset Details
     assetName: "Demo Real Estate Income Fund",
     tokenSymbol: "TMX_DEMO",
+    refId: "DEMO-REF-2025-001",
     totalSupply: "10000000",
     decimals: "18",
     assetTokenType: "Currency-Pegged Token",
@@ -98,6 +99,7 @@ export default function AddAssetModal() {
     return (
       formData.assetName.trim() !== "" &&
       formData.tokenSymbol.trim() !== "" &&
+      formData.refId.trim() !== "" &&
       formData.totalSupply.trim() !== "" &&
       formData.decimals.trim() !== "" &&
       formData.assetTokenType.trim() !== "" &&
@@ -200,8 +202,8 @@ export default function AddAssetModal() {
                 />
               </div>
 
-              {/* Token Symbol, Total Supply, Decimals */}
-              <div className="grid grid-cols-3 gap-4">
+              {/* Token Symbol and Ref ID */}
+              <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="tokenSymbol">Token Symbol</Label>
                   <Input
@@ -214,6 +216,20 @@ export default function AddAssetModal() {
                     className="mt-1"
                   />
                 </div>
+                <div>
+                  <Label htmlFor="refId">Underlying Asset Ref ID</Label>
+                  <Input
+                    id="refId"
+                    value={formData.refId}
+                    onChange={(e) => handleInputChange("refId", e.target.value)}
+                    placeholder="DEMO-REF-2025-001"
+                    className="mt-1"
+                  />
+                </div>
+              </div>
+
+              {/* Total Supply, Decimals */}
+              <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="totalSupply">Total Supply</Label>
                   <Input
@@ -855,7 +871,7 @@ export default function AddAssetModal() {
               <div className="space-y-3">
                 <h3 className="font-semibold">Asset Configuration</h3>
                 <div className="border rounded-lg p-4 space-y-3">
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-2 gap-4">
                     <div>
                       <Label className="text-xs text-muted-foreground">
                         Asset Name
@@ -870,6 +886,16 @@ export default function AddAssetModal() {
                       </Label>
                       <p className="text-sm font-medium mt-1">
                         {formData.tokenSymbol}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-xs text-muted-foreground">
+                        Underlying Asset Ref ID
+                      </Label>
+                      <p className="text-sm font-medium mt-1">
+                        {formData.refId}
                       </p>
                     </div>
                     <div>

@@ -84,14 +84,24 @@ export default function ViewAssetModal({
                 <p className="text-sm font-medium mt-1">{asset.name}</p>
               </div>
 
-              {/* Token Symbol, Total Supply, Decimals */}
-              <div className="grid grid-cols-3 gap-4">
+              {/* Token Symbol and Ref ID */}
+              <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs text-muted-foreground">
                     Token Symbol
                   </Label>
                   <p className="text-sm font-mono mt-1">{asset.symbol}</p>
                 </div>
+                <div>
+                  <Label className="text-xs text-muted-foreground">
+                    Underlying Asset Ref ID
+                  </Label>
+                  <p className="text-sm font-mono mt-1">{asset.refId || "—"}</p>
+                </div>
+              </div>
+
+              {/* Total Supply, Decimals */}
+              <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs text-muted-foreground">
                     Total Supply

@@ -26,7 +26,7 @@ import { useState } from "react";
 import assetItems from "@/lib/constants/assetItems";
 import { Input } from "./ui/input";
 import ViewAssetModal from "./ViewAssetModal";
-import UpdateAssetModal from "./UpdateAssetModal";
+// import UpdateAssetModal from "./UpdateAssetModal";
 import {
   Table,
   TableBody,
@@ -43,7 +43,7 @@ export default function AssetsTable() {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
   const [viewModalOpen, setViewModalOpen] = useState(false);
-  const [updateModalOpen, setUpdateModalOpen] = useState(false);
+  // const [updateModalOpen, setUpdateModalOpen] = useState(false);
   const [selectedAsset, setSelectedAsset] = useState<Asset | null>(null);
 
   const handleViewAsset = (asset: Asset) => {
@@ -51,10 +51,10 @@ export default function AssetsTable() {
     setViewModalOpen(true);
   };
 
-  const handleUpdateAsset = (asset: Asset) => {
-    setSelectedAsset(asset);
-    setUpdateModalOpen(true);
-  };
+  // const handleUpdateAsset = (asset: Asset) => {
+  //   setSelectedAsset(asset);
+  //   setUpdateModalOpen(true);
+  // };
 
   const columns: ColumnDef<Asset>[] = [
     {
@@ -102,6 +102,18 @@ export default function AssetsTable() {
       cell: ({ row }) => {
         return (
           <div className="font-mono text-sm">{row.getValue("symbol")}</div>
+        );
+      },
+    },
+    {
+      accessorKey: "refId",
+      header: "Underlying Asset Ref ID",
+      cell: ({ row }) => {
+        const refId = row.getValue("refId") as string;
+        return refId ? (
+          <div className="font-mono text-xs text-muted-foreground">{refId}</div>
+        ) : (
+          <div className="text-muted-foreground text-xs">—</div>
         );
       },
     },
@@ -243,9 +255,9 @@ export default function AssetsTable() {
               <DropdownMenuItem onClick={() => handleViewAsset(asset)}>
                 View asset
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleUpdateAsset(asset)}>
+              {/* <DropdownMenuItem onClick={() => handleUpdateAsset(asset)}>
                 Update asset
-              </DropdownMenuItem>
+              </DropdownMenuItem> */}
             </DropdownMenuContent>
           </DropdownMenu>
         );
@@ -364,11 +376,11 @@ export default function AssetsTable() {
         open={viewModalOpen}
         onOpenChange={setViewModalOpen}
       />
-      <UpdateAssetModal
+      {/* <UpdateAssetModal
         asset={selectedAsset}
         open={updateModalOpen}
         onOpenChange={setUpdateModalOpen}
-      />
+      /> */}
     </div>
   );
 }

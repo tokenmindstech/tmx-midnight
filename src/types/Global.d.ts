@@ -52,6 +52,7 @@ declare global {
     id: string;
     name: string;
     symbol: string;
+    refId?: string;
     type: string;
     status:
       | "Live"
