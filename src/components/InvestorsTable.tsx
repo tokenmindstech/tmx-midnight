@@ -194,7 +194,7 @@ const columns: ColumnDef<Investor>[] = [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Asseet Access
+          Asset Access
           <ArrowUpDown />
         </Button>
       );
@@ -284,7 +284,7 @@ export default function InvestorsTable() {
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                     </TableHead>
                   );
@@ -303,7 +303,7 @@ export default function InvestorsTable() {
                     <TableCell key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}

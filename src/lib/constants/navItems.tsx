@@ -6,7 +6,7 @@ import {
   Clipboard,
   ListX,
   Mail,
-  Scroll,
+  // Scroll,
   Settings,
   User,
   Users,
@@ -31,14 +31,14 @@ const navItems: NavItem[] = [
         url: "/transactions",
         icon: <ArrowLeftRight />,
       },
+      // {
+      //   title: "Orders",
+      //   url: "/orders",
+      //   icon: <Scroll />,
+      // },
       {
-        title: "Orders",
-        url: "/orders",
-        icon: <Scroll />,
-      },
-      {
-        title: "Institutional Wallets",
-        url: "/institutional-wallets",
+        title: "Investor Wallets",
+        url: "/investor-wallets",
         icon: <BookUser />,
       },
 

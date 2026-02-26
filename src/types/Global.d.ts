@@ -41,7 +41,7 @@ declare global {
     id: string;
     date: string;
     wallet: string;
-    blockchain: string;
+    // blockchain: string;
     investorCode: string;
     address: string;
     status: "NEW" | "ACTIVE" | "VALID" | "INVALID" | "DELETED" | "INRECOVERY";
