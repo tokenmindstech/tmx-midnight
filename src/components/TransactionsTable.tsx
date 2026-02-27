@@ -61,70 +61,84 @@ const columns: ColumnDef<TransactionItem>[] = [
   },
   {
     accessorKey: "date",
-    header: "Date",
-    cell: ({ row }) => <div className="capitalize">{row.getValue("date")}</div>,
-  },
-  {
-    accessorKey: "txCode",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Transaction Code
-          <ArrowUpDown />
-        </Button>
-      );
-    },
+    header: ({ column }) => (
+      <Button
+        variant="ghost"
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      >
+        Date
+        <ArrowUpDown />
+      </Button>
+    ),
     cell: ({ row }) => (
-      <div className="lowercase">{row.getValue("txCode")}</div>
+      <div className="whitespace-nowrap">{row.getValue("date")}</div>
     ),
   },
   {
-    accessorKey: "from",
-    header: ({ column }) => {
+    accessorKey: "txCode",
+    header: ({ column }) => (
+      <Button
+        variant="ghost"
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      >
+        Transaction Code
+        <ArrowUpDown />
+      </Button>
+    ),
+    cell: ({ row }) => {
+      const code: string = row.getValue("txCode");
       return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          From
-          <ArrowUpDown />
-        </Button>
+        <div className="font-mono text-xs max-w-[180px] truncate" title={code}>
+          {code}
+        </div>
       );
     },
-    cell: ({ row }) => <div className="lowercase">{row.getValue("from")}</div>,
   },
   {
-    accessorKey: "to",
-    header: ({ column }) => {
+    accessorKey: "address",
+    header: ({ column }) => (
+      <Button
+        variant="ghost"
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      >
+        Address
+        <ArrowUpDown />
+      </Button>
+    ),
+    cell: ({ row }) => {
+      const addr: string = row.getValue("address");
       return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          To
-          <ArrowUpDown />
-        </Button>
+        <div className="font-mono text-xs max-w-[160px] truncate" title={addr}>
+          {addr}
+        </div>
       );
     },
-    cell: ({ row }) => <div className="lowercase">{row.getValue("to")}</div>,
+  },
+  {
+    accessorKey: "tokenSymbol",
+    header: ({ column }) => (
+      <Button
+        variant="ghost"
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      >
+        Token Symbol
+        <ArrowUpDown />
+      </Button>
+    ),
+    cell: ({ row }) => (
+      <div className="font-semibold uppercase">
+        {row.getValue("tokenSymbol")}
+      </div>
+    ),
   },
   {
     accessorKey: "tokenAmount",
     header: () => <div className="text-right">Token Amount</div>,
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("tokenAmount"));
-
-      // Format the amount as a dollar amount
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: `USD`,
-      }).format(amount);
-
-      return <div className="text-right font-medium">{formatted}</div>;
-    },
+    cell: ({ row }) => (
+      <div className="text-right font-medium">
+        {row.getValue("tokenAmount")}
+      </div>
+    ),
   },
   {
     id: "actions",
@@ -143,9 +157,9 @@ const columns: ColumnDef<TransactionItem>[] = [
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(transaction.id)}
+              onClick={() => navigator.clipboard.writeText(transaction.txCode)}
             >
-              Copy transaction ID
+              Copy transaction hash
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>View customer</DropdownMenuItem>
@@ -186,10 +200,10 @@ export default function TransactionsTable() {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter emails..."
-          value={(table.getColumn("to")?.getFilterValue() as string) ?? ""}
+          placeholder="Filter by address..."
+          value={(table.getColumn("address")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("to")?.setFilterValue(event.target.value)
+            table.getColumn("address")?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
         />
@@ -206,7 +220,7 @@ export default function TransactionsTable() {
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                     </TableHead>
                   );
@@ -225,7 +239,7 @@ export default function TransactionsTable() {
                     <TableCell key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}

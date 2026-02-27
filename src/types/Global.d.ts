@@ -14,16 +14,11 @@ declare global {
 
   type TransactionItem = {
     id: string;
-    date: string;
-    txCode: string;
-    from: string;
-    to: string;
-    tokenAmount: string;
-    tokenName: string;
-    tokenTicker: string;
-    fiatAmount: number;
-    type: "Funding" | "Payout";
-    status: "Success" | "Pending" | "Failed";
+    date: string; // Transaction execution timestamp
+    txCode: string; // Unique transaction identifier (hash)
+    address: string; // Blockchain wallet address
+    tokenSymbol: string; // Asset ticker symbol
+    tokenAmount: string; // Quantity transferred
   };
 
   type OrderItem = {
