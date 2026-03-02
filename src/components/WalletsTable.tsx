@@ -95,23 +95,23 @@ const columns: ColumnDef<InstitutionalWallet>[] = [
       <div className="uppercase">{row.getValue("investorCode")}</div>
     ),
   },
-  {
-    accessorKey: "blockchain",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Blockchain
-          <ArrowUpDown />
-        </Button>
-      );
-    },
-    cell: ({ row }) => (
-      <div className="text-center uppercase">{row.getValue("blockchain")}</div>
-    ),
-  },
+  // {
+  //   accessorKey: "blockchain",
+  //   header: ({ column }) => {
+  //     return (
+  //       <Button
+  //         variant="ghost"
+  //         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+  //       >
+  //         Blockchain
+  //         <ArrowUpDown />
+  //       </Button>
+  //     );
+  //   },
+  //   cell: ({ row }) => (
+  //     <div className="text-center uppercase">{row.getValue("blockchain")}</div>
+  //   ),
+  // },
   {
     accessorKey: "address",
     header: ({ column }) => {
@@ -217,7 +217,7 @@ export default function WalletsTable() {
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                     </TableHead>
                   );
@@ -236,7 +236,7 @@ export default function WalletsTable() {
                     <TableCell key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
