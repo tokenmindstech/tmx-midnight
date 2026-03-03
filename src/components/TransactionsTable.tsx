@@ -11,9 +11,10 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { ArrowUpDown, MoreHorizontal } from "lucide-react";
+import { ArrowUpDown, Copy, MoreHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
@@ -32,8 +33,30 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useState } from "react";
 import transactionItems from "@/lib/constants/transactionsItems";
+import { toast } from "sonner";
+
+// Direction badge styling
+const DIRECTION_STYLES: Record<TransactionItem["direction"], string> = {
+  Transfer: "bg-blue-100 text-blue-700 border-blue-200",
+  Issue:    "bg-green-100 text-green-700 border-green-200",
+  Redeem:   "bg-orange-100 text-orange-700 border-orange-200",
+  Return:   "bg-gray-100 text-gray-600 border-gray-200",
+};
+
+// Shorten a Canton party ID for display: "john.doe::1220…abcd"
+function shortPartyId(id: string) {
+  const [hint, hash] = id.split("::");
+  if (!hash) return id;
+  return `${hint}::…${hash.slice(-8)}`;
+}
 
 // Table Columns
 const columns: ColumnDef<TransactionItem>[] = [
@@ -71,7 +94,7 @@ const columns: ColumnDef<TransactionItem>[] = [
       </Button>
     ),
     cell: ({ row }) => (
-      <div className="whitespace-nowrap">{row.getValue("date")}</div>
+      <div className="whitespace-nowrap text-xs">{row.getValue("date")}</div>
     ),
   },
   {
@@ -81,36 +104,78 @@ const columns: ColumnDef<TransactionItem>[] = [
         variant="ghost"
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
       >
-        Transaction Code
+        Ledger Offset
         <ArrowUpDown />
       </Button>
     ),
     cell: ({ row }) => {
-      const code: string = row.getValue("txCode");
+      const offset: string = row.getValue("txCode");
       return (
-        <div className="font-mono text-xs max-w-[180px] truncate" title={code}>
-          {code}
-        </div>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div
+                className="font-mono text-xs bg-slate-50 border border-slate-200 rounded px-2 py-1 inline-block cursor-default"
+              >
+                {offset}
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>Canton ledger absolute offset</TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       );
     },
   },
   {
-    accessorKey: "address",
+    accessorKey: "direction",
+    header: "Direction",
+    cell: ({ row }) => {
+      const dir: TransactionItem["direction"] = row.getValue("direction");
+      return (
+        <Badge
+          variant="outline"
+          className={`text-xs font-medium ${DIRECTION_STYLES[dir]}`}
+        >
+          {dir}
+        </Badge>
+      );
+    },
+  },
+  {
+    accessorKey: "partyId",
     header: ({ column }) => (
       <Button
         variant="ghost"
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
       >
-        Address
+        Party ID
         <ArrowUpDown />
       </Button>
     ),
     cell: ({ row }) => {
-      const addr: string = row.getValue("address");
+      const partyId: string = row.getValue("partyId");
       return (
-        <div className="font-mono text-xs max-w-[160px] truncate" title={addr}>
-          {addr}
-        </div>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                className="font-mono text-xs text-left hover:text-violet-700 transition-colors flex items-center gap-1.5 group"
+                onClick={() => {
+                  navigator.clipboard.writeText(partyId);
+                  toast.success("Party ID copied!");
+                }}
+              >
+                <span className="max-w-[180px] truncate">
+                  {shortPartyId(partyId)}
+                </span>
+                <Copy className="w-3 h-3 opacity-0 group-hover:opacity-100 shrink-0" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent className="font-mono text-xs max-w-sm break-all">
+              {partyId}
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       );
     },
   },
@@ -121,31 +186,47 @@ const columns: ColumnDef<TransactionItem>[] = [
         variant="ghost"
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
       >
-        Token Symbol
+        Token
         <ArrowUpDown />
       </Button>
     ),
     cell: ({ row }) => (
-      <div className="font-semibold uppercase">
+      <Badge variant="secondary" className="font-mono text-xs font-semibold">
         {row.getValue("tokenSymbol")}
-      </div>
+      </Badge>
     ),
   },
   {
     accessorKey: "tokenAmount",
-    header: () => <div className="text-right">Token Amount</div>,
-    cell: ({ row }) => (
-      <div className="text-right font-medium">
-        {row.getValue("tokenAmount")}
-      </div>
-    ),
+    header: () => <div className="text-right">Amount</div>,
+    cell: ({ row }) => {
+      const raw: string = row.getValue("tokenAmount");
+      // Display full 18-decimal number trimmed
+      const display = parseFloat(raw).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 6,
+      });
+      return <div className="text-right font-mono text-xs tabular-nums">{display}</div>;
+    },
+  },
+  {
+    accessorKey: "synchronizerId",
+    header: "Synchronizer",
+    cell: ({ row }) => {
+      const sync: string = row.getValue("synchronizerId");
+      return (
+        <div className="flex items-center gap-1.5 text-xs text-gray-500">
+          <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />
+          {sync}
+        </div>
+      );
+    },
   },
   {
     id: "actions",
     enableHiding: false,
     cell: ({ row }) => {
-      const transaction = row.original;
-
+      const tx = row.original;
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -157,12 +238,23 @@ const columns: ColumnDef<TransactionItem>[] = [
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(transaction.txCode)}
+              onClick={() => {
+                navigator.clipboard.writeText(tx.txCode);
+                toast.success("Ledger offset copied!");
+              }}
             >
-              Copy transaction hash
+              Copy ledger offset
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => {
+                navigator.clipboard.writeText(tx.partyId);
+                toast.success("Party ID copied!");
+              }}
+            >
+              Copy party ID
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
+            <DropdownMenuItem>View investor</DropdownMenuItem>
             <DropdownMenuItem>View transaction details</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -198,14 +290,22 @@ export default function TransactionsTable() {
   });
   return (
     <div className="w-full">
-      <div className="flex items-center py-4">
+      <div className="flex items-center py-4 gap-3">
         <Input
-          placeholder="Filter by address..."
-          value={(table.getColumn("address")?.getFilterValue() as string) ?? ""}
+          placeholder="Filter by party ID..."
+          value={(table.getColumn("partyId")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("address")?.setFilterValue(event.target.value)
+            table.getColumn("partyId")?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
+        />
+        <Input
+          placeholder="Filter by token..."
+          value={(table.getColumn("tokenSymbol")?.getFilterValue() as string) ?? ""}
+          onChange={(event) =>
+            table.getColumn("tokenSymbol")?.setFilterValue(event.target.value)
+          }
+          className="max-w-[160px]"
         />
       </div>
       <div className="rounded-md border">
