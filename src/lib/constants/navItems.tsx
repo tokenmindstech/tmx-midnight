@@ -43,6 +43,12 @@ const navItems: NavItem[] = [
       },
 
       {
+        title: "Token Issuance",
+        url: "/token-issuance",
+        icon: <Banknote />,
+      },
+      
+      {
         title: "Mails",
         url: "/mails",
         icon: <Mail />,
