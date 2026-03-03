@@ -113,7 +113,7 @@ const columns: ColumnDef<InstitutionalWallet>[] = [
   //   ),
   // },
   {
-    accessorKey: "address",
+    accessorKey: "partyId",
     header: ({ column }) => {
       return (
         <Button
@@ -121,14 +121,22 @@ const columns: ColumnDef<InstitutionalWallet>[] = [
           className="items-center justify-center w-full"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Address
+          Party ID
           <ArrowUpDown />
         </Button>
       );
     },
-    cell: ({ row }) => (
-      <div className="uppercase text-center">{row.getValue("address")}</div>
-    ),
+    cell: ({ row }) => {
+      const partyId: string = row.getValue("partyId");
+      return (
+        <div
+          className="font-mono text-xs max-w-[220px] truncate text-center"
+          title={partyId}
+        >
+          {partyId}
+        </div>
+      );
+    },
   },
   {
     accessorKey: "type",
@@ -197,10 +205,10 @@ export default function WalletsTable() {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter address..."
-          value={(table.getColumn("address")?.getFilterValue() as string) ?? ""}
+          placeholder="Filter by party ID..."
+          value={(table.getColumn("partyId")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("address")?.setFilterValue(event.target.value)
+            table.getColumn("partyId")?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
         />

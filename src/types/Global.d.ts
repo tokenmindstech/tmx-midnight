@@ -14,11 +14,13 @@ declare global {
 
   type TransactionItem = {
     id: string;
-    date: string; // Transaction execution timestamp
-    txCode: string; // Unique transaction identifier (hash)
-    address: string; // Blockchain wallet address
-    tokenSymbol: string; // Asset ticker symbol
-    tokenAmount: string; // Quantity transferred
+    date: string;                  // Transaction execution timestamp
+    txCode: string;                // Canton ledger offset (hex)
+    partyId: string;               // Canton party ID of counterparty
+    tokenSymbol: string;           // RWA token symbol
+    tokenAmount: string;           // Quantity transferred
+    direction: "Transfer" | "Issue" | "Redeem" | "Return";
+    synchronizerId?: string;       // Canton synchronizer domain
   };
 
   type OrderItem = {
@@ -36,9 +38,8 @@ declare global {
     id: string;
     date: string;
     wallet: string;
-    // blockchain: string;
     investorCode: string;
-    address: string;
+    partyId: string;               // Canton party ID (replaces EVM address)
     status: "NEW" | "ACTIVE" | "VALID" | "INVALID" | "DELETED" | "INRECOVERY";
     type: "Custodial" | "Self-Custodial";
   };

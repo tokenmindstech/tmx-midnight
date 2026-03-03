@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Menu } from "lucide-react";
 import NavProfile from "./NavProfile";
+import WalletConnectModal from "./WalletConnectModal";
 
 const Navbar = () => {
   return (
@@ -29,6 +30,7 @@ const Navbar = () => {
             <DropdownMenuContent align="end"></DropdownMenuContent>
           </DropdownMenu>
 
+          <WalletConnectModal />
           <NavProfile />
         </div>
       </nav>
