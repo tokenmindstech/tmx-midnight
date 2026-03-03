@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { Toaster } from "@/components/ui/sonner";
 import { authOptions } from "@/lib/authOptions";
 import SessionProvider from "@/providers/session-provider";
+import { CantonWalletProvider } from "@/providers/canton-wallet-provider";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -29,8 +30,10 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-100`}
       >
         <SessionProvider session={session}>
-          <main>{children}</main>
-          <Toaster />
+          <CantonWalletProvider>
+            <main>{children}</main>
+            <Toaster />
+          </CantonWalletProvider>
         </SessionProvider>
       </body>
     </html>
